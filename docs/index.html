@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silent Read · your AI agent reads lips through the noise</title>
-<meta name="description" content="17 free open-source tools, a map of what lips show and hide, and one prompt that turns your AI agent into a lip reader for any video.">
+<meta name="description" content="24 free open-source tools, a map of what lips show and hide, and one prompt that turns your AI agent into a lip reader for any video.">
 <meta property="og:title" content="Silent Read · your AI agent reads lips through the noise">
-<meta property="og:description" content="What every mouth shape gives away, 17 free tools and the full lip-reading prompt.">
+<meta property="og:description" content="What every mouth shape gives away, 24 free tools and the full lip-reading prompt.">
 <meta property="og:image" content="https://hoodiefade.github.io/silent-read/cover.png">
 <meta property="og:url" content="https://hoodiefade.github.io/silent-read/">
 <meta name="twitter:card" content="summary_large_image">
@@ -214,6 +214,22 @@ h2 em{font-style:normal;color:var(--ice)}
 .vd-x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
 .vd-x svg{width:16px;height:16px}
 .vd-x:hover{background:rgba(143,202,255,.2)}
+.astra{margin:26px 0 22px;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;padding:28px;border-radius:24px;border:1px solid var(--line2);background:radial-gradient(120% 140% at 100% 0%,rgba(74,149,255,.24),transparent 55%),linear-gradient(180deg,rgba(143,202,255,.08),rgba(143,202,255,.02));box-shadow:0 0 80px rgba(74,149,255,.12)}
+.astra .tag{display:inline-flex;font:700 12.5px var(--mono);color:#000;background:var(--ice);border-radius:999px;padding:4px 11px;margin-bottom:14px;box-shadow:0 0 22px rgba(143,202,255,.5)}
+.astra h3{font-size:30px;line-height:1.12;letter-spacing:-.025em;font-weight:650}
+.astra h3 em{font-style:normal;color:var(--ice);text-shadow:0 0 26px rgba(143,202,255,.5)}
+.astra p{margin-top:12px;font-size:16px;line-height:1.5;color:var(--ink2)}
+.astra .src{font-size:13.5px}
+.astra .src a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
+.ab{display:grid;gap:16px}
+.ab div{display:grid;grid-template-columns:200px 1fr 66px;align-items:center;gap:12px;font-size:14.5px;font-weight:550}
+.ab i{display:block;height:14px;border-radius:999px;background:rgba(143,202,255,.10);position:relative;overflow:hidden}
+.ab i:after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:999px;background:linear-gradient(90deg,#3c7dff,var(--ice));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.astra.wait .ab i:after{width:0}
+.ab b{font:700 18px var(--mono);text-align:right;color:#fff}
+.ab .hot span{color:var(--ice);font-weight:650}
+.ab .hot i:after{background:linear-gradient(90deg,var(--ice),#fff);box-shadow:0 0 22px rgba(143,202,255,.8)}
+.ab .hot b{color:var(--ice);text-shadow:0 0 18px rgba(143,202,255,.7)}
 /* try */
 .try{margin-top:22px;background:var(--glass);border:1px solid var(--line2);border-radius:24px;padding:26px 28px;backdrop-filter:blur(16px)}
 .try h3{font-size:26px;font-weight:650;letter-spacing:-.025em}
@@ -277,6 +293,7 @@ h2 em{font-style:normal;color:var(--ice)}
 .card p{font-size:14.5px;line-height:1.45;flex:1;color:var(--ink2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chips span{font-size:12px;font-weight:600;border-radius:7px;padding:3px 8px;background:color-mix(in srgb,var(--c) 16%,transparent);color:color-mix(in srgb,var(--c) 85%,#fff)}
+.chips span:first-child{background:var(--c);color:#000;font-family:var(--mono);font-weight:700}
 .card .go{position:absolute;right:16px;top:18px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .2s}
 .card:hover .go{background:var(--c)}
 .card .go svg{width:14px;height:14px}
@@ -342,6 +359,10 @@ footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
   .hero .actions,.end .actions{flex-direction:column}
   .legend{display:none}
   .getp{display:none}
+  .astra{grid-template-columns:1fr;padding:20px;gap:22px}
+  .astra h3{font-size:24px}
+  .ab div{grid-template-columns:1fr 58px;gap:6px 10px}
+  .ab div span{grid-column:1/-1}
   .vd{grid-template-columns:1fr;padding:62px 16px 16px;gap:16px}
   .vd-x{top:12px;right:12px}
   .vd-r h3{font-size:26px}
@@ -367,7 +388,7 @@ footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
     <div class="links">
       <a href="#visemes">Mouth map</a>
       <a href="#method">How it reads</a>
-      <a href="#stack">17 tools</a>
+      <a href="#stack">24 tools</a>
       <a href="#how">How to use</a>
       <a href="#prompt">Prompt</a>
     </div>
@@ -384,7 +405,7 @@ footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
     <div>
       <span class="pill"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.3 4.7L12 6l-4.7 1.3L6 12 4.7 7.3 0 6l4.7-1.3z" fill="#000"/></svg>GPT-6.3 Astra</b>or any agent with a terminal</span>
       <h1>Read lips<br><em>through the noise</em></h1>
-      <p class="lead">The mic drowned in the crowd. The mouth kept talking. One prompt and 17 free tools turn your AI agent into a lip reader for any video, and every word tells you if it came from the lips, the sound or both.</p>
+      <p class="lead">The mic drowned in the crowd. The mouth kept talking. One prompt and 24 free tools turn your AI agent into a lip reader for any video, and every word tells you if it came from the lips, the sound or both.</p>
       <div class="actions">
         <a class="btn white" href="#prompt"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="9" height="9" rx="2" stroke="#000" stroke-width="1.6"/><path d="M11 4.5V3.5a1.5 1.5 0 0 0-1.5-1.5h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11h1" stroke="#000" stroke-width="1.6"/></svg>Copy the prompt</a>
         <a class="btn glass" href="#visemes">What lips give away</a>
@@ -459,14 +480,28 @@ footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
   <div class="wrap">
     <span class="kick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.4 5.6L14 7l-5.6 1.4L7 14 5.6 8.4 0 7l5.6-1.4z" fill="#8fcaff"/></svg>How it reads</span>
     <h2>From a noisy clip <em>to a tagged transcript</em></h2>
-    <p class="sub">The prompt walks your agent through six moves, and open models do the heavy part of each one.</p>
+    <p class="sub">The prompt walks Astra through six moves, and open models do the heavy part of each one.</p>
+    <div class="astra" id="astra-test">
+      <div>
+        <span class="tag">Blind test · GPT-6.3 Astra</span>
+        <h3>Astra alone read 15 words of 184. <em>With four lip readers, 132.</em></h3>
+        <p>Alex Volkov muted a 52-second clip of his own podcast and gave it to Astra. Then he let it run four open lip-reading models in parallel on grayscale mouth crops and merge them by context. The merged read beat the best single model by 10.8 points. This prompt is built on the same move.</p>
+        <p class="src">Reported by <a href="https://www.tokenpost.com/news/technology/76517" target="_blank" rel="noopener">TokenPost</a> and <a href="https://econotimes.com/GPT-6-3-Astra-Accuracy-Rises-From-8-2-to-71-7-After-Tool-Access-1787278" target="_blank" rel="noopener">EconoTimes</a></p>
+      </div>
+      <div class="ab">
+        <div><span>Astra on its own</span><i style="--w:8.2%"></i><b>8.2%</b></div>
+        <div><span>Weakest single model</span><i style="--w:28.3%"></i><b>28.3%</b></div>
+        <div><span>Best single model</span><i style="--w:60.9%"></i><b>60.9%</b></div>
+        <div class="hot"><span>Astra + 4 models + context</span><i style="--w:71.7%"></i><b>71.7%</b></div>
+      </div>
+    </div>
     <div class="flow6">
       <div class="fs" style="--c:var(--ice)"><span class="no">01</span><h4>Get the real pixels</h4><p>The original file at full resolution, cut into shots. A screen recording or a re-upload smears the exact frames the mouth lives in.</p><div class="t"><span>yt-dlp</span><span>FFmpeg</span></div></div>
       <div class="fs" style="--c:var(--violet)"><span class="no">02</span><h4>Lock every face</h4><p>478 points per face per frame. Each person becomes SUBJECT 1, 2, 3 with mouth width, head turn and anything in front of the lips logged.</p><div class="t"><span>MediaPipe</span><span>face-alignment</span></div></div>
-      <div class="fs" style="--c:var(--amber)"><span class="no">03</span><h4>Find who talks</h4><p>A mouth that opens while the voice band rises is speaking. An active-speaker model scores every face, so a laugh or a sip never turns into words.</p><div class="t"><span>TalkNet-ASD</span><span>Light-ASD</span></div></div>
-      <div class="fs" style="--c:var(--teal)"><span class="no">04</span><h4>Squeeze the audio</h4><p>Crowd noise goes down, speech regions get marked, and whatever words survive get a timestamp each. Even a broken scrap of sound helps the lips.</p><div class="t"><span>DeepFilterNet</span><span>Silero VAD</span><span>WhisperX</span></div></div>
-      <div class="fs" style="--c:var(--rose)"><span class="no">05</span><h4>Read the mouth</h4><p>An 88 by 88 pixel patch around the lips goes into a model trained on thousands of hours of talking faces. It returns several sentence candidates, not one.</p><div class="t"><span>Auto-AVSR</span><span>VSR 6 languages</span></div></div>
-      <div class="fs" style="--c:#fff"><span class="no">06</span><h4>Fuse and check</h4><p>Lips and sound meet on one timeline. Look-alike words get resolved by context and tagged, so you always see which words came from the mouth alone.</p><div class="t"><span>[LA]</span><span>[L]</span><span>[A]</span><span>[C]</span></div></div>
+      <div class="fs" style="--c:var(--amber)"><span class="no">03</span><h4>Sync, then who talks</h4><p>Astra lines the sound up with the picture first. Then two speaker models score every face, so a laugh or a sip never turns into words.</p><div class="t"><span>SyncNet</span><span>TalkNet-ASD</span><span>LR-ASD</span></div></div>
+      <div class="fs" style="--c:var(--teal)"><span class="no">04</span><h4>Pull one voice out</h4><p>Astra gives the face to a voice-extraction model and gets back only the voice of those lips, with the crowd left behind. Even a broken scrap of sound helps the read.</p><div class="t"><span>ClearerVoice-Studio</span><span>Falcon</span><span>WhisperX</span></div></div>
+      <div class="fs" style="--c:var(--rose)"><span class="no">05</span><h4>Four readers at once</h4><p>The same 88 by 88 pixel grayscale patch goes into four lip readers in parallel, then again mirrored and wider. Each one returns five sentence candidates.</p><div class="t"><span>Auto-AVSR</span><span>BRAVEn</span><span>AV-HuBERT</span><span>VSR 6 languages</span></div></div>
+      <div class="fs" style="--c:#fff"><span class="no">06</span><h4>Vote, then look</h4><p>Astra lines every candidate up word by word. Where the readers agree the word stands, where they split Astra opens the frames itself, and every word keeps a tag showing where it came from.</p><div class="t"><span>[LA]</span><span>[L]</span><span>[A]</span><span>[C]</span></div></div>
     </div>
 
     <div class="nums">
@@ -499,11 +534,11 @@ footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
 
 <section id="stack">
   <div class="wrap">
-    <span class="kick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.4 5.6L14 7l-5.6 1.4L7 14 5.6 8.4 0 7l5.6-1.4z" fill="#8fcaff"/></svg>17 free tools</span>
+    <span class="kick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.4 5.6L14 7l-5.6 1.4L7 14 5.6 8.4 0 7l5.6-1.4z" fill="#8fcaff"/></svg>24 free tools</span>
     <h2>Everything the agent installs, <em>all open source</em></h2>
-    <p class="sub">Five jobs, seventeen repos. The prompt allows these and nothing else, and model weights come only from the links in each repo's own README.</p>
+    <p class="sub">Five jobs, twenty-four repos. Every card says what Astra does with it and on which step of the prompt. The prompt allows these and nothing else, and model weights come only from the links in each repo's own README.</p>
     <div class="groups" id="groups"></div>
-    <span class="scan"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l5.5 2v4.2c0 3.4-2.3 5.8-5.5 6.8-3.2-1-5.5-3.4-5.5-6.8V3.5z" stroke="#000" stroke-width="1.5"/><path d="M5.5 8l1.8 1.8L10.8 6" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All 17 passed our repo safety scan, 0 red flags</span>
+    <span class="scan"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l5.5 2v4.2c0 3.4-2.3 5.8-5.5 6.8-3.2-1-5.5-3.4-5.5-6.8V3.5z" stroke="#000" stroke-width="1.5"/><path d="M5.5 8l1.8 1.8L10.8 6" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All 24 passed our repo safety scan, 0 red flags</span>
   </div>
 </section>
 
@@ -516,12 +551,12 @@ footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
       <div class="hw"><span class="no">01</span><h4>Pick the clip</h4><p>A YouTube or X link, or a file on your disk. News, press pools, interviews, your own recordings. The bigger the face in frame, the better the read.</p></div>
       <div class="hw"><span class="no">02</span><h4>Open your agent in a folder</h4><p>Make an empty folder, for example <code>silent-read</code>, and start the agent inside it. Everything it downloads and installs stays there.</p></div>
       <div class="hw"><span class="no">03</span><h4>Paste the prompt</h4><p>Copy the prompt below. Under it add three lines, the link or path, who to read ("the man on the right"), and the language.</p></div>
-      <div class="hw"><span class="no">04</span><h4>Say yes to the setup</h4><p>The agent shows every install command first and waits. Read the list, it names only the 17 repos on this page. Then type <code>yes</code>.</p></div>
-      <div class="hw"><span class="no">05</span><h4>Let it run the 11 steps</h4><p>Shots, faces, speakers, audio clean-up, lip reading, fusion, look-alike check, context. A GPU makes it fast, a CPU gets there slower.</p></div>
+      <div class="hw"><span class="no">04</span><h4>Say yes to the setup</h4><p>The agent shows every install command first and waits. Read the list, it names only the 24 repos on this page. Then type <code>yes</code>.</p></div>
+      <div class="hw"><span class="no">05</span><h4>Let it run the 13 steps</h4><p>Shots, faces, sync, speakers, one voice pulled out, four lip readers, the vote, look-alikes, context. A GPU makes it fast, a CPU gets there slower.</p></div>
       <div class="hw"><span class="no">06</span><h4>Read the tags</h4><p>Every word carries <code>[LA]</code>, <code>[L]</code>, <code>[A]</code> or <code>[C]</code>. Ask for the .srt file or the video with burned-in subtitles and SUBJECT labels.</p></div>
     </div>
     <div class="faq">
-      <div class="fq"><h5>No GPU on my laptop</h5><p>The agent takes the light path. Who talks comes from the mouth-open curve and the voice band instead of TalkNet, and the lip model reads a 20 to 30 second cut around the moment you care about.</p></div>
+      <div class="fq"><h5>No GPU on my laptop</h5><p>Astra takes the light path. Light-ASD and the mouth-open curve decide who talks, and the readers work on a 20 to 30 second cut around the moment you care about.</p></div>
       <div class="fq"><h5>The face is tiny in the shot</h5><p>Get the highest resolution the source has, that matters more than anything else. Never upscale with a face restorer, read the warning above.</p></div>
       <div class="fq"><h5>The person speaks Spanish</h5><p>Tell the agent the language. Visual_Speech_Recognition_for_Multiple_Languages has models for English, Mandarin, Spanish, French, Portuguese and Italian.</p></div>
       <div class="fq"><h5>I want it live from my webcam</h5><p><a href="https://github.com/amanvirparhar/chaplin" target="_blank" rel="noopener">Chaplin</a> reads your lips in real time and types what you mouth, fully on your machine.</p></div>
@@ -534,12 +569,14 @@ footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
   <div class="wrap">
     <span class="kick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.4 5.6L14 7l-5.6 1.4L7 14 5.6 8.4 0 7l5.6-1.4z" fill="#8fcaff"/></svg>The prompt</span>
     <h2>Copy it, paste it, <em>add your video</em></h2>
-    <p class="sub">Eleven steps, six ground rules, four word tags. Written for GPT-6.3 Astra and built on how these repos actually run, their crop sizes, model names and weight links.</p>
+    <p class="sub">Thirteen steps, seven ground rules, four word tags. Written for GPT-6.3 Astra and built on how these repos actually run, their crop sizes, model names and weight links.</p>
     <div class="pwin">
       <div class="bar"><i></i><i></i><i></i><span class="t">silent-read-prompt.txt</span><button class="btn white small" id="copy" type="button"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="9" height="9" rx="2" stroke="#000" stroke-width="1.6"/><path d="M11 4.5V3.5a1.5 1.5 0 0 0-1.5-1.5h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11h1" stroke="#000" stroke-width="1.6"/></svg><span>Copy prompt</span></button></div>
-      <div class="ptext" id="ptext"><span class="h">SILENT READ · lip-reading agent</span>
+      <div class="ptext" id="ptext"><span class="h">SILENT READ · lip-reading agent for GPT-6.3 Astra</span>
 
-You are my lip-reading analyst. I give you a video. You read what people say from their mouths, pull whatever the audio still carries out of the noise, and fuse both into one transcript where every word shows where it came from.
+You are GPT-6.3 Astra in Codex, working as my lip-reading analyst. Any agent with a terminal can run this prompt, the steps stay the same.
+You see video and hear audio natively, and you still never read lips by eye alone. In Alex Volkov's blind test on a muted 52-second clip, Astra on its own got 15 words of 184. With four open lip-reading models run in parallel and a context pass it got 132, more than the best single model.
+So your job is to run the stack below, line the readers up against each other, and judge. You open the frames yourself only to settle the words where the readers split.
 
 <span class="h">WHAT I GIVE YOU</span>
 - The video, as a file path or a link.
@@ -549,11 +586,11 @@ You are my lip-reading analyst. I give you a video. You read what people say fro
 
 <span class="h">GROUND RULES</span>
 1. Only public footage (news, press pools, public events, interviews), my own recordings, or videos where the people agreed to be filmed. If the video shows private people filmed without knowing it, stop and tell me.
-2. Everything runs on this computer. Never upload my video or audio to any website or API.
+2. Every tool runs on this computer. Never upload my video or audio to any website or third-party API. The only frames that leave the machine are the few you open yourself in step 10.
 3. Before installing anything, show me the full list of commands and wait for my yes. Use a fresh virtual environment. No admin rights unless I say yes.
 4. Install only from these repos, and model weights only from the links in their own README.
-   yt-dlp/yt-dlp · FFmpeg · google-ai-edge/mediapipe · TaoRuijie/TalkNet-ASD or Junhua-Liao/Light-ASD · mpc001/auto_avsr · mpc001/Visual_Speech_Recognition_for_Multiple_Languages · Rikorose/DeepFilterNet · snakers4/silero-vad · m-bain/whisperX · pyannote/pyannote-audio
-   When a README lists an MD5 for a weight file, check it before loading.
+   yt-dlp/yt-dlp · FFmpeg · google-ai-edge/mediapipe · 1adrianb/face-alignment · deepinsight/insightface · joonson/syncnet_python · TaoRuijie/TalkNet-ASD · Junhua-Liao/Light-ASD · Junhua-Liao/LR-ASD · pyannote/pyannote-audio · modelscope/ClearerVoice-Studio · JusperLee/Falcon · Rikorose/DeepFilterNet · facebookresearch/demucs · snakers4/silero-vad · openai/whisper · m-bain/whisperX · mpc001/auto_avsr · ahaliassos/raven · facebookresearch/av_hubert · mpc001/Visual_Speech_Recognition_for_Multiple_Languages · roudimit/whisper-flamingo · nguyenvulebinh/AVSRCocktail
+   When a README lists an MD5 or SHA-256 for a weight file, check it before loading.
 5. <span class="r">Never invent a word.</span> Every word gets one tag.
    <span class="k">[LA]</span> lips and audio agree
    <span class="k">[L]</span> lips only, the audio is lost
@@ -561,6 +598,7 @@ You are my lip-reading analyst. I give you a video. You read what people say fro
    <span class="k">[C]</span> picked by context between look-alike words, the others listed
    A stretch nobody can read is written as [unreadable 00:12.4 to 00:13.9] with the reason.
 6. <span class="r">Never run a face restorer or AI upscaler (GFPGAN, CodeFormer, Real-ESRGAN) on the frames.</span> They redraw the mouth and invent shapes that were never there.
+7. Read blind first. Do not search the web for what was said and do not read captions, comments or articles about the clip until step 12. Famous clips are already transcribed online, and a read copied from there proves nothing.
 
 <span class="h">STEP 1 · Setup check</span>
 Check Python 3.10 or newer, ffmpeg, GPU or CPU, free disk space. Show me the install list (rule 3). After my yes, install and run each tool's own demo once to prove it works.
@@ -572,41 +610,60 @@ For a link, download with yt-dlp the best video up to 1080p (higher when the sou
 Run ffmpeg scene detection and list every shot with start, end and length. Read inside one shot at a time, never join lip tracks across a cut.
 
 <span class="h">STEP 4 · Lock the faces</span>
-Run MediaPipe Face Landmarker on every frame (478 points plus blendshapes). Track the faces and name them SUBJECT 1, 2, 3 from left to right in the frame where they first appear. For every subject log frames tracked, face height in px, mouth width in px (points 61 to 291), head yaw, and anything covering the mouth (glass, hand, microphone).
+Run MediaPipe Face Landmarker on every frame (478 points plus blendshapes). Where a head turns and the points start to jump, take a second set from face-alignment. Use InsightFace to keep each person the same across cuts and camera angles, and name them SUBJECT 1, 2, 3 from left to right in the frame where they first appear.
+For every subject log frames tracked, face height in px, mouth width in px (points 61 to 291), head yaw, and anything covering the mouth (glass, hand, microphone).
 A face is readable when the mouth is visible, yaw stays within 45 degrees and the mouth is at least 30 px wide. Everything else is "not readable" with the reason.
 
-<span class="h">STEP 5 · Who talks when</span>
-For each subject build the mouth-open curve, the distance between points 13 and 14 divided by the distance between 61 and 291, frame by frame. Run TalkNet-ASD (or Light-ASD) on every shot for an active-speaker score. When voices are audible, run pyannote diarization too. On a machine without a GPU, skip TalkNet and judge turns by the mouth-open curve plus the voice band from step 6, and read only the 20 to 30 seconds I care about.
+<span class="h">STEP 5 · Fix the sync</span>
+Run SyncNet on every shot with a visible talking face. Re-uploads often carry the sound a few frames off the picture. Report the offset in frames and its confidence per shot, and shift the audio by it before anything else uses lips and sound together.
+
+<span class="h">STEP 6 · Who talks when</span>
+For each subject build the mouth-open curve, the distance between points 13 and 14 divided by the distance between 61 and 291, frame by frame. Run TalkNet-ASD and LR-ASD on every shot for an active-speaker score, and trust a turn when both agree. When voices are audible, run pyannote diarization and match each voice to a face.
+On a machine without a GPU, use Light-ASD alone and the mouth-open curve plus the voice band, and work only on the 20 to 30 seconds I care about.
 A speaking turn is a stretch where the mouth moves and the speaker score is high. Print a turn table with subject, start, end, mouth-open peak, speaker score and readable yes or no.
 
-<span class="h">STEP 6 · Pull the voice out of the noise</span>
-Extract the audio (16 kHz mono for the speech models, keep the original as well). Run DeepFilterNet to push the crowd down, then silero-vad to mark speech. Run whisperX on the cleaned audio for words with timestamps. Report the noise level and which turns have usable audio.
+<span class="h">STEP 7 · Pull one voice out of the noise</span>
+Extract the audio (16 kHz mono for the speech models, keep the original as well). For each speaking subject, give the noisy track and that subject's mouth video to ClearerVoice-Studio (AV_MossFormer2_TSE_16K) and to Falcon. Both return only the voice that belongs to those lips. Keep the cleaner of the two.
+If no face is usable, run DeepFilterNet on the whole track instead. If music or a TV plays under the talk, split it off with Demucs first.
+Run silero-vad to mark speech, then whisperX on each extracted voice for words with timestamps. Report the noise level and which turns have usable audio.
 
-<span class="h">STEP 7 · Read the lips</span>
-For every readable turn, crop the mouth with the auto_avsr preprocessing (mediapipe detector, 96 x 96 crop, 88 x 88 into the model). LRS3 models are trained on 25 fps video, so resample a copy of the turn to 25 fps first.
-English goes to the best VSR checkpoint in the auto_avsr model zoo or to LRS3_V_WER19.1 from Visual_Speech_Recognition_for_Multiple_Languages. Other languages go to the matching model in that repo.
-Where the turn has audio, run the audio-visual model as well. Keep the top candidates from the beam search, not only the best one.
+<span class="h">STEP 8 · Count before you read</span>
+From the peaks of the mouth-open curve, estimate the syllables and the number of words in every turn. Any reading in step 9 that is far longer or shorter than this count gets flagged.
 
-<span class="h">STEP 8 · Fuse lips and audio</span>
-Line up the lip words and the whisperX words on one timeline.
-- They agree → <span class="k">[LA]</span>
-- Audio missing or drowned → <span class="k">[L]</span>
-- Mouth hidden → <span class="k">[A]</span>
-- They disagree → keep the one that fits the mouth shapes and show the other in brackets.
+<span class="h">STEP 9 · Read the lips with four readers</span>
+Crop the mouth with the auto_avsr preprocessing (mediapipe detector, grayscale, 96 x 96 crop, 88 x 88 into the model). LRS3 models are trained on 25 fps video, so resample a copy of the turn to 25 fps first. Feed at most 20 seconds per window.
+Run four lip readers on the same crops in parallel.
+   1. the best VSR checkpoint in the auto_avsr model zoo
+   2. BRAVEn Large with self-training and LM from ahaliassos/raven
+   3. AV-HuBERT Large fine-tuned for VSR
+   4. LRS3_V_WER19.1 from Visual_Speech_Recognition_for_Multiple_Languages
+Other languages go to the matching model in that last repo.
+Where the turn has audio, also run Whisper-Flamingo and AVSRCocktail on the extracted voice plus the lips. AVSRCocktail goes first on turns where voices overlap.
+Run every reader twice more, once on the crop mirrored left to right and once on a crop 20% wider. Keep the top 5 candidates from each beam search, not only the best one.
 
-<span class="h">STEP 9 · Look-alike check</span>
+<span class="h">STEP 10 · Vote, then look</span>
+Line up every candidate and the whisperX words on one timeline, word by word.
+- The readers agree with each other and with the audio → <span class="k">[LA]</span>
+- The readers agree, the audio is missing or drowned → <span class="k">[L]</span>
+- The mouth is hidden → <span class="k">[A]</span>
+- A word that changes between the normal, mirrored and wider crop loses confidence.
+- The readers split → open the frames of that word yourself, the original next to the mouth crop, frame by frame. Keep the word that fits the mouth shapes and show the others in brackets.
+Report how often each reader agreed with the final read.
+
+<span class="h">STEP 11 · Look-alike check</span>
 Some sounds look the same on the lips (p b m, f v, t d n l, s z, ch j sh), and k g ng are almost invisible. For every <span class="k">[L]</span> word list the real words with the same mouth shapes (bat, mat, pat). Pick by grammar and by what the conversation is about, tag it <span class="k">[C]</span> and show the others.
 
-<span class="h">STEP 10 · Context pass</span>
-Use what I told you and the public title or description of the video to fix names, numbers and places. Then read the whole transcript once. Every sentence must be something a person would say in that moment. Never add a word with no mouth movement or sound under it.
+<span class="h">STEP 12 · Context pass</span>
+Lock the transcript first. Then use what I told you and the public title or description of the video to fix names, numbers and places. If a public transcript exists, compare it now and show me the differences, never overwrite your read with it. Read the whole transcript once. Every sentence must be something a person would say in that moment. Never add a word with no mouth movement or sound under it.
 
-<span class="h">STEP 11 · Deliver</span>
+<span class="h">STEP 13 · Deliver</span>
 1. Transcript, one line per turn, [mm:ss.s] SUBJECT n · NAME, words with their tags.
-2. The turn table and the readability table from steps 4 and 5.
-3. Word sources, how many <span class="k">[LA]</span>, <span class="k">[L]</span>, <span class="k">[A]</span>, <span class="k">[C]</span> and how many seconds were unreadable.
+2. The turn table, the readability table and the sync offsets.
+3. Word sources, how many <span class="k">[LA]</span>, <span class="k">[L]</span>, <span class="k">[A]</span>, <span class="k">[C]</span>, how many seconds were unreadable, and how often each reader agreed.
 4. Two lines on what was said, quoting only tagged words.
-5. An .srt file, and on my yes a copy of the video with subtitles and SUBJECT labels burned in with ffmpeg.
-6. What failed and why (shots, faces, stretches).
+5. A local HTML viewer with the original frame and the mouth crop side by side. Arrow keys step one frame, and every word in the transcript jumps to its frames.
+6. An .srt file, and on my yes a copy of the video with subtitles and SUBJECT labels burned in with ffmpeg.
+7. What failed and why (shots, faces, stretches).
 
 Start with step 1 and the install list, then wait for my yes.</div>
     </div>
@@ -834,32 +891,39 @@ const ICON = {
 };
 const GO = '<svg viewBox="0 0 14 14" fill="none"><path d="M4 10L10 4M5 4h5v5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GROUPS = [
-  { t: "Get the video", d: "The original pixels and audio, cut where the camera cuts", c: "var(--ice)", i: "dl", tools: [
-    ["yt-dlp", "yt-dlp/yt-dlp", "yt-dlp", "Pulls the original video and audio from YouTube, X and over a thousand other sites. No screen recording, no lost frames.", ["Unlicense", "Python"]],
-    ["FFmpeg", "FFmpeg/FFmpeg", "FFmpeg", "Finds the shot cuts, makes the 25 fps copy for the lip model, extracts audio and burns the final subtitles in.", ["C", "every format"]],
+  { t: "Get the video", d: "Steps 2 and 3. The original pixels and audio, cut where the camera cuts", c: "var(--ice)", i: "dl", tools: [
+    ["yt-dlp", "yt-dlp/yt-dlp", "yt-dlp", "Astra pulls the original file with it, the best video and the untouched audio. The mouth gets read from real frames, never from a screen recording.", ["Step 2", "Unlicense"]],
+    ["FFmpeg", "FFmpeg/FFmpeg", "FFmpeg", "Astra cuts the clip at every camera change, makes the 25 fps grayscale copy the lip readers expect, and burns the final subtitles in.", ["Steps 3 · 9 · 13", "every format"]],
   ]},
-  { t: "Lock the face", d: "Who is in frame and where the mouth is, frame by frame", c: "var(--violet)", i: "face", tools: [
-    ["MediaPipe", "google-ai-edge/mediapipe", "google-ai-edge", "Face Landmarker returns 478 face points and mouth blendshapes like jawOpen and mouthPress on every frame, fast on a CPU.", ["Apache-2.0", "478 points"]],
-    ["face-alignment", "1adrianb/face-alignment", "1adrianb", "2D and 3D face landmarks in PyTorch. A second opinion when the head turns and MediaPipe starts to slip.", ["BSD-3-Clause", "2D + 3D"]],
-    ["InsightFace", "deepinsight/insightface", "deepinsight", "Face detection and recognition that keeps SUBJECT 1 the same person across cuts and camera angles.", ["Python", "face ID"]],
+  { t: "Lock the face", d: "Step 4. Who is in frame and where the mouth is, frame by frame", c: "var(--violet)", i: "face", tools: [
+    ["MediaPipe", "google-ai-edge/mediapipe", "google-ai-edge", "Astra tracks 478 points on every face in every frame. Mouth width, head turn and blendshapes like jawOpen all come from here.", ["Step 4", "Apache-2.0"]],
+    ["face-alignment", "1adrianb/face-alignment", "1adrianb", "When a head turns and the MediaPipe points start to jump, Astra takes a second set of 2D and 3D landmarks from this one.", ["Step 4", "BSD-3-Clause"]],
+    ["InsightFace", "deepinsight/insightface", "deepinsight", "Astra checks every face against the others across cuts and camera angles, so SUBJECT 1 stays the same person all the way through.", ["Step 4", "face ID"]],
   ]},
-  { t: "Find who talks", d: "A laugh, a sip and a smile are not speech", c: "var(--amber)", i: "talk", tools: [
-    ["TalkNet-ASD", "TaoRuijie/TalkNet-ASD", "TaoRuijie", "Answers one question per face per frame, is this person speaking. mAP 90.8 on the AVA test set.", ["MIT", "ACM MM 2021"]],
-    ["Light-ASD", "Junhua-Liao/Light-ASD", "Junhua-Liao", "A lightweight active speaker model from CVPR 2023 with 94.06% mAP on its validation set and the weights in the repo.", ["MIT", "CVPR 2023"]],
-    ["pyannote-audio", "pyannote/pyannote-audio", "pyannote", "Splits the soundtrack by voice, who spoke when, for every stretch where voices survive the noise.", ["MIT", "diarization"]],
+  { t: "Sync and find who talks", d: "Steps 5 and 6. Sound on the right frame, and a laugh or a sip is not speech", c: "var(--amber)", i: "talk", tools: [
+    ["SyncNet", "joonson/syncnet_python", "joonson", "Re-uploads often carry the sound a few frames off the picture. Astra measures the offset on every shot and shifts the audio before lips and voice meet.", ["Step 5", "MIT"]],
+    ["TalkNet-ASD", "TaoRuijie/TalkNet-ASD", "TaoRuijie", "Astra asks it one question per face per frame, is this person talking right now. A laugh or a sip never becomes words. mAP 90.8 on AVA.", ["Step 6", "MIT"]],
+    ["LR-ASD", "Junhua-Liao/LR-ASD", "Junhua-Liao", "The follow-up from the Light-ASD authors, 94.45% mAP on AVA validation with the weights in the repo. Astra trusts a turn when it and TalkNet agree.", ["Step 6", "MIT", "IJCV 2025"]],
+    ["Light-ASD", "Junhua-Liao/Light-ASD", "Junhua-Liao", "The light speaker model Astra switches to on a laptop without a GPU. CVPR 2023, 94.06% mAP on its validation set.", ["Step 6", "MIT"]],
+    ["pyannote-audio", "pyannote/pyannote-audio", "pyannote", "Wherever voices survive the noise, Astra splits the soundtrack by speaker and matches each voice to a face.", ["Step 6", "MIT"]],
   ]},
-  { t: "Read the lips", d: "Mouth patch in, sentence candidates out", c: "var(--rose)", i: "lips", tools: [
-    ["Auto-AVSR", "mpc001/auto_avsr", "mpc001", "Lip-reading sentences. 20.3% word error from lips alone and 1.0% from audio on LRS3, with a ready mouth-crop pipeline.", ["Apache-2.0", "LRS3"]],
-    ["VSR 6 languages", "mpc001/Visual_Speech_Recognition_for_Multiple_Languages", "mpc001", "Lip reading in English, Mandarin, Spanish, French, Portuguese and Italian. Home of the LRS3_V_WER19.1 model.", ["6 languages", "model zoo"]],
-    ["AV-HuBERT", "facebookresearch/av_hubert", "facebookresearch", "Meta's audio-visual speech model that learns from lips and sound together. State of the art for lip reading on LRS3 when it came out.", ["archived", "research licence"]],
-    ["Chaplin", "amanvirparhar/chaplin", "amanvirparhar", "Reads your lips live from a webcam and types what you silently mouth, fully local, with an LLM fixing the raw read.", ["MIT", "real time"]],
+  { t: "Pull one voice out", d: "Step 7. The face tells the model whose voice to keep", c: "var(--teal)", i: "wave", tools: [
+    ["ClearerVoice-Studio", "modelscope/ClearerVoice-Studio", "modelscope", "Astra hands it the noisy soundtrack and the face of SUBJECT 1. AV_MossFormer2_TSE_16K gives back only the voice that belongs to those lips.", ["Step 7", "Apache-2.0"]],
+    ["Falcon", "JusperLee/Falcon", "JusperLee", "A NeurIPS 2026 model for the same job, built for meetings, big public spaces and streets. Astra runs it next to ClearerVoice and keeps the cleaner voice.", ["Step 7", "Apache-2.0", "NeurIPS 2026"]],
+    ["DeepFilterNet", "Rikorose/DeepFilterNet", "Rikorose", "When no face is usable, Astra falls back to plain noise removal on the full 48 kHz track.", ["Step 7", "Rust + Python"]],
+    ["Demucs", "facebookresearch/demucs", "facebookresearch", "When music or a TV plays under the talk, Astra splits the vocals off before anything listens.", ["Step 7", "MIT"]],
+    ["Silero VAD", "snakers4/silero-vad", "snakers4", "Astra marks the exact stretches with speech, so no lip reader ever runs over silence.", ["Step 7", "MIT"]],
+    ["Whisper", "openai/whisper", "openai", "Astra reads every word the extracted voice still carries, even when most of it is noise.", ["Step 7", "MIT"]],
+    ["WhisperX", "m-bain/whisperX", "m-bain", "Astra gets a timestamp on every audio word, so each one lands on the frames of the mouth that said it.", ["Step 7", "BSD-2-Clause"]],
   ]},
-  { t: "Pull the voice out", d: "Every scrap of sound that survives makes the lips more certain", c: "var(--teal)", i: "wave", tools: [
-    ["DeepFilterNet", "Rikorose/DeepFilterNet", "Rikorose", "Pushes crowd noise down in full-band 48 kHz audio before any speech model listens to it.", ["Rust + Python", "48 kHz"]],
-    ["Demucs", "facebookresearch/demucs", "facebookresearch", "Meta's source separation. Splits the vocals from music and background when a band or a TV plays under the talk.", ["MIT", "archived"]],
-    ["Silero VAD", "snakers4/silero-vad", "snakers4", "Marks the exact stretches where somebody speaks, so the agent never reads lips over silence.", ["MIT", "voice activity"]],
-    ["Whisper", "openai/whisper", "openai", "OpenAI's speech recognition. Reads whatever the soundtrack still carries, even when it is mostly noise.", ["MIT", "multilingual"]],
-    ["WhisperX", "m-bain/whisperX", "m-bain", "Whisper with a timestamp on every word, 70 times faster than real time with large-v2, plus speaker labels.", ["BSD-2-Clause", "word timing"]],
+  { t: "Read the lips", d: "Steps 9 and 10. Four readers in parallel, Astra votes on every word", c: "var(--rose)", i: "lips", tools: [
+    ["Auto-AVSR", "mpc001/auto_avsr", "mpc001", "Reader 1 of 4, 20.3% word error from lips alone on LRS3. Astra also takes its mouth-crop pipeline for every other reader.", ["Step 9", "Apache-2.0"]],
+    ["BRAVEn", "ahaliassos/raven", "ahaliassos", "Reader 2 of 4, 20.1% word error from lips alone on LRS3. A different training recipe from a different lab, which is the whole point of a vote.", ["Step 9", "MIT"]],
+    ["AV-HuBERT", "facebookresearch/av_hubert", "facebookresearch", "Reader 3 of 4. Meta's model learned from lips and sound together, and Astra runs its lip-reading fine-tune on the silent crops.", ["Step 9", "research licence"]],
+    ["VSR 6 languages", "mpc001/Visual_Speech_Recognition_for_Multiple_Languages", "mpc001", "Reader 4 of 4 in English, and the only reader for Mandarin, Spanish, French, Portuguese and Italian.", ["Step 9", "6 languages"]],
+    ["Whisper-Flamingo", "roudimit/whisper-flamingo", "roudimit", "Whisper that also watches the lips, trained with babble noise, 0.72% word error on LRS3 with sound and lips. Astra feeds it every turn where some voice survives.", ["Step 9", "noise-trained"]],
+    ["AVSRCocktail", "nguyenvulebinh/AVSRCocktail", "nguyenvulebinh", "Built for the cocktail party, several people talking at once over noise. Astra runs it first on the turns where voices overlap.", ["Step 9", "Interspeech 2025"]],
+    ["Chaplin", "amanvirparhar/chaplin", "amanvirparhar", "Not part of the run. The live version, it reads your lips from a webcam and types what you mouth, fully on your machine.", ["Live", "MIT"]],
   ]},
 ];
 $("#groups").innerHTML = GROUPS.map((G) => `<div style="--c:${G.c}"><div class="gh"><span class="gi">${ICON[G.i]}</span><div><h3>${G.t}</h3><p>${G.d}</p></div></div>
@@ -964,6 +1028,9 @@ $("#groups").innerHTML = GROUPS.map((G) => `<div style="--c:${G.c}"><div class="
   const fromHash = () => { const m = location.hash.match(/^#shape-([a-z]+)$/i); const k = m && KEYS.find((q) => q.toLowerCase() === m[1].toLowerCase()); if (k) { $("#visemes").scrollIntoView(); open(k); } };
   fromHash(); addEventListener("hashchange", fromHash);
 })();
+
+/* ---------- Astra test bars grow when they come into view ---------- */
+(() => { const a = $("#astra-test"); if (!a || !("IntersectionObserver" in window)) return; a.classList.add("wait"); const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { a.classList.remove("wait"); io.disconnect(); } }, { threshold: .35 }); io.observe(a); })();
 
 /* ---------- method chips jump to their tool ---------- */
 document.querySelectorAll(".fs .t span").forEach((sp) => {
