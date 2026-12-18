@@ -91,7 +91,8 @@ h1 em{font-style:normal;background:linear-gradient(96deg,#fff 0%,#cfe6ff 30%,var
 .lead{font-size:20px;line-height:1.45;color:var(--ink2);max-width:540px}
 .hero .actions{display:flex;gap:12px;margin:32px 0 36px}
 .built{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:500;color:var(--ink2)}
-.built span.l{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:5px 10px 5px 6px;color:#fff;backdrop-filter:blur(8px)}
+.built .l{transition:border-color .2s,background .2s;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:5px 10px 5px 6px;color:#fff;backdrop-filter:blur(8px)}
+.built .l:hover{border-color:var(--ice);background:rgba(143,202,255,.14)}
 .built img{width:20px;height:20px;border-radius:5px;background:#fff}
 
 /* agent window */
@@ -175,6 +176,44 @@ h2 em{font-style:normal;color:var(--ice)}
 .vm dd b{font-family:var(--mono);font-weight:600;color:#fff}
 .vm .badge{position:absolute;right:16px;bottom:16px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;color:#000;background:var(--c)}
 
+.vm{cursor:pointer}
+.vm:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.vm .play{display:inline-flex;align-items:center;gap:8px;margin-top:16px;align-self:flex-start;font-size:14px;font-weight:600;color:#000;background:var(--c);border-radius:999px;padding:6px 14px 6px 10px;box-shadow:0 0 22px color-mix(in srgb,var(--c) 45%,transparent);transition:transform .2s}
+.vm .play b{font-family:var(--mono);font-weight:700}
+.vm .play svg{width:14px;height:14px}
+.vm:hover .play{transform:translateX(3px)}
+.vm .badge{display:none}
+.sv[data-k]{cursor:pointer;transition:border-color .2s,transform .2s}
+.sv[data-k]:hover{border-color:var(--c);transform:translateY(-2px)}
+.card.flash{border-color:var(--c);box-shadow:0 0 0 3px var(--c),0 0 60px color-mix(in srgb,var(--c) 40%,transparent)}
+.fs .t a{font:600 12px var(--mono);border-radius:7px;padding:3px 8px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);transition:background .2s}
+.fs .t a:hover{background:color-mix(in srgb,var(--c) 30%,transparent)}
+#vdlg{margin:auto;width:min(1080px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line2);border-radius:26px;background:rgba(8,14,26,.96);color:#fff;box-shadow:0 40px 140px rgba(0,0,0,.8),0 0 90px rgba(74,149,255,.25);overflow:auto}
+#vdlg::backdrop{background:rgba(0,3,10,.72);backdrop-filter:blur(6px)}
+.vd{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;padding:26px}
+.vd-scope{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 40%,color-mix(in srgb,var(--c) 22%,rgba(31,90,168,.2)),rgba(0,0,0,.6))}
+.vd-scope canvas{display:block;width:100%;height:auto}
+.vd-scope .lab{position:absolute;left:12px;top:11px;font:700 12px var(--mono);background:var(--s1);color:#120a00;border-radius:6px;padding:2px 8px}
+.vd-slow{position:absolute;right:12px;top:11px;font:600 12px var(--mono);border:1px solid var(--line2);border-radius:6px;padding:2px 8px;color:#fff;background:rgba(0,0,0,.5)}
+.vd-word{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.vd-word .sv{min-width:64px}
+.vd-word .sv.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,rgba(0,0,0,.35));box-shadow:0 0 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.vd-cap{font-size:14px;color:var(--ink2);margin-top:12px;line-height:1.45}
+.vd-cap b{color:#fff;font-family:var(--mono)}
+.vd-top{display:flex;gap:16px;align-items:center;margin:6px 0 18px}
+.vd-mo{width:120px;height:80px;flex:none;border-radius:16px;border:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(90% 90% at 50% 40%,color-mix(in srgb,var(--c) 24%,transparent),rgba(0,0,0,.4))}
+.vd-mo svg{width:104px;height:68px}
+.vd-r h3{font:700 32px var(--mono);letter-spacing:.02em;color:var(--c)}
+.vd-r p{font-size:16px;color:var(--ink2);line-height:1.4}
+.vd-r dl{display:grid;grid-template-columns:110px 1fr;gap:12px 14px;font-size:16px;line-height:1.45}
+.vd-r dt{font-weight:650;font-size:14px;color:var(--c);line-height:1.7}
+.vd-r dd b{font-family:var(--mono);color:#fff}
+.vd-act{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.vd-ar{width:46px;padding:0;justify-content:center}
+.vd-ar svg{width:16px;height:16px}
+.vd-x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer}
+.vd-x svg{width:16px;height:16px}
+.vd-x:hover{background:rgba(143,202,255,.2)}
 /* try */
 .try{margin-top:22px;background:var(--glass);border:1px solid var(--line2);border-radius:24px;padding:26px 28px;backdrop-filter:blur(16px)}
 .try h3{font-size:26px;font-weight:650;letter-spacing:-.025em}
@@ -303,6 +342,10 @@ footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
   .hero .actions,.end .actions{flex-direction:column}
   .legend{display:none}
   .getp{display:none}
+  .vd{grid-template-columns:1fr;padding:62px 16px 16px;gap:16px}
+  .vd-x{top:12px;right:12px}
+  .vd-r h3{font-size:26px}
+  .vd-r dl{grid-template-columns:96px 1fr;font-size:15px}
   .me{flex-wrap:wrap;border-radius:24px;padding:10px}
   .bigfollow{height:64px;font-size:17px;gap:10px;padding:0 20px 0 6px;white-space:nowrap}
   #toast>span{display:none}
@@ -348,10 +391,10 @@ footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
       </div>
       <a class="me" href="https://x.com/intent/follow?screen_name=HoodieFade_" target="_blank" rel="noopener"><img src="avatar.jpg" alt="" width="54" height="54"><span class="mt"><b>@HoodieFade_</b><small>I post AI tools like this every day</small></span><span class="fbtn follow"><svg class="xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>Follow</span></a>
       <div class="built">Runs on
-        <span class="l"><img src="https://github.com/google-ai-edge.png?size=60" alt="">MediaPipe</span>
-        <span class="l"><img src="https://github.com/mpc001.png?size=60" alt="">Auto-AVSR</span>
-        <span class="l"><img src="https://github.com/openai.png?size=60" alt="">Whisper</span>
-        <span class="l"><img src="https://github.com/TaoRuijie.png?size=60" alt="">TalkNet</span>
+        <a class="l" href="https://github.com/google-ai-edge/mediapipe" target="_blank" rel="noopener"><img src="https://github.com/google-ai-edge.png?size=60" alt="">MediaPipe</a>
+        <a class="l" href="https://github.com/mpc001/auto_avsr" target="_blank" rel="noopener"><img src="https://github.com/mpc001.png?size=60" alt="">Auto-AVSR</a>
+        <a class="l" href="https://github.com/openai/whisper" target="_blank" rel="noopener"><img src="https://github.com/openai.png?size=60" alt="">Whisper</a>
+        <a class="l" href="https://github.com/TaoRuijie/TalkNet-ASD" target="_blank" rel="noopener"><img src="https://github.com/TaoRuijie.png?size=60" alt="">TalkNet</a>
       </div>
     </div>
 
@@ -601,6 +644,21 @@ Start with step 1 and the install list, then wait for my yes.</div>
   </div>
 </footer>
 
+<dialog id="vdlg" aria-labelledby="vd-h">
+  <div class="vd">
+    <div class="vd-l">
+      <div class="vd-scope"><canvas id="vd-cv" width="880" height="500"></canvas><span class="lab">SUBJECT 1 · TRUDEAU</span><span class="vd-slow">½ speed</span></div>
+      <div class="vd-word" id="vd-word"></div>
+      <p class="vd-cap" id="vd-cap"></p>
+    </div>
+    <div class="vd-r">
+      <div class="vd-top"><span class="vd-mo" id="vd-mo"></span><div><h3 id="vd-h"></h3><p id="vd-sh"></p></div></div>
+      <dl id="vd-dl"></dl>
+      <div class="vd-act"><button class="btn white small" type="button" id="vd-try">Try your own line</button><button class="btn glass small vd-ar" type="button" id="vd-prev" aria-label="Previous shape"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn glass small vd-ar" type="button" id="vd-next" aria-label="Next shape"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    </div>
+  </div>
+  <button class="vd-x" type="button" id="vd-x" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</dialog>
 <div id="toast" role="status"><span>Prompt copied</span><a class="follow" href="https://x.com/intent/follow?screen_name=HoodieFade_" target="_blank" rel="noopener"><img src="avatar.jpg" alt="" width="30" height="30">Follow @HoodieFade_</a></div>
 <script src="hero-data.js"></script>
 <script>
@@ -696,10 +754,12 @@ const V = {
   OH: { h: "OH AW", c: "var(--s3)", p: { o: .7, w: .15, r: .85, tongue: 1 }, f: ["seen"], v: 3, sh: "Open and round at the same time", same: "<b>go</b> · <b>saw</b>", dec: "Open plus round, hard to mix up with anything else." },
 };
 const BREATH = { o: .42, w: .55, r: 0 };
+// one real word per shape, from Trudeau's lip track (source frame spans in HERO.words)
+const EX = { PBM: ["press", 224, 236], FV: ["floor", 545, 558], TH: ["the", 272, 278], WOO: ["you", 472, 478], R: ["drop", 529, 537], CH: ["jaws", 518, 529], SZ: ["because", 150, 166], TDN: ["late", 138, 146], KG: ["takes", 172, 186], EE: ["team's", 508, 517], AH: ["watched", 486, 501], OH: ["oh", 304, 308] };
 const vmap = $("#vmap");
-vmap.innerHTML = Object.values(V).map((v) => `<article class="vm" style="--c:${v.c}" data-f="${v.f.join(" ")}">
+vmap.innerHTML = Object.entries(V).map(([key, v]) => `<article class="vm" style="--c:${v.c}" data-f="${v.f.join(" ")}" data-k="${key}" role="button" tabindex="0" aria-label="${v.h}, watch real lips">
   <div class="tp"><span class="mo">${mouth(v.p)}</span><div><h4>${v.h}</h4><div class="sh">${v.sh}</div></div><span class="meter" title="How clear on camera">${[1, 2, 3].map((k) => `<i class="${k <= v.v ? "on" : ""}"></i>`).join("")}</span></div>
-  <dl><dt>Same lips</dt><dd>${v.same}</dd><dt>Agent decides</dt><dd>${v.dec}</dd></dl></article>`).join("");
+  <dl><dt>Same lips</dt><dd>${v.same}</dd><dt>Agent decides</dt><dd>${v.dec}</dd></dl><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>Watch real lips say <b>${EX[key][0]}</b></span></article>`).join("");
 document.querySelectorAll(".when button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".when button").forEach((x) => x.setAttribute("aria-pressed", x === b));
   const f = b.dataset.f; vmap.querySelectorAll(".vm").forEach((c) => (c.hidden = f !== "all" && !c.dataset.f.split(" ").includes(f)));
@@ -758,7 +818,7 @@ function renderStrip() {
   }
   $("#strip").innerHTML = cells.map((c) => c.gap ? `<span class="sv gap"></span>` : c.k === "H"
     ? `<span class="sv hid" style="--c:var(--label)">${mouth(BREATH)}<b>${c.l}</b><small>breath</small></span>`
-    : `<span class="sv${c.hid ? " hid" : ""}" style="--c:${V[c.k].c}">${mouth(V[c.k].p)}<b>${c.l}</b><small>${V[c.k].h}</small></span>`).join("");
+    : `<span class="sv${c.hid ? " hid" : ""}" style="--c:${V[c.k].c}" data-k="${c.k}" role="button" tabindex="0">${mouth(V[c.k].p)}<b>${c.l}</b><small>${V[c.k].h}</small></span>`).join("");
   const groups = new Set(seq.filter((q) => V[q.k] && V[q.k].f.includes("same")).map((q) => q.k)).size;
   $("#tstats").innerHTML = `<span><b>${sounds}</b>sounds</span><span><b>${seen}</b>mouth shapes the camera sees</span><span><b>${hidden}</b>sounds hidden inside the mouth</span><span><b>${groups}</b>look-alike groups to resolve</span>`;
 }
@@ -803,7 +863,7 @@ const GROUPS = [
   ]},
 ];
 $("#groups").innerHTML = GROUPS.map((G) => `<div style="--c:${G.c}"><div class="gh"><span class="gi">${ICON[G.i]}</span><div><h3>${G.t}</h3><p>${G.d}</p></div></div>
-  <div class="cards">${G.tools.map(([n, repo, own, d, ch]) => `<a class="card" href="https://github.com/${repo}" target="_blank" rel="noopener"><span class="go">${GO}</span>
+  <div class="cards">${G.tools.map(([n, repo, own, d, ch]) => `<a class="card" id="t-${n.toLowerCase().replace(/[^a-z0-9]+/g, "-")}" href="https://github.com/${repo}" target="_blank" rel="noopener"><span class="go">${GO}</span>
   <div class="hd"><span class="logo"><img src="https://github.com/${own}.png?size=96" alt="" loading="lazy"></span><div><h4>${n}</h4><span class="own">${repo}</span></div></div>
   <p>${d}</p><div class="chips">${ch.map((x) => `<span>${x}</span>`).join("")}</div></a>`).join("")}</div></div>`).join("");
 
@@ -847,6 +907,71 @@ $("#groups").innerHTML = GROUPS.map((G) => `<div style="--c:${G.c}"><div class="
   }
   requestAnimationFrame(draw);
 })();
+
+/* ---------- shape dialog: real lips from the NATO clip ---------- */
+(() => {
+  const H = window.HERO, dlg = $("#vdlg"), cv = $("#vd-cv"), g = cv.getContext("2d"), CW = cv.width, CH = cv.height, KEYS = Object.keys(V);
+  let cur = null, clip = [], box = null, t0 = 0, raf = 0;
+  const ap = (f) => Math.hypot(f[70] - f[50], f[71] - f[51]) / Math.max(1, Math.hypot(f[0] - f[20], f[1] - f[21]));
+  function open(k) {
+    cur = k; const v = V[k], [w, a, b] = EX[k];
+    dlg.style.setProperty("--c", v.c);
+    clip = []; H.src.forEach((sf, i) => { if (sf >= a - 4 && sf < b + 4) clip.push({ f: H.frames[i], inW: sf >= a && sf < b }); });
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const { f } of clip) for (let q = 0; q < 40; q++) { x0 = Math.min(x0, f[q * 2]); x1 = Math.max(x1, f[q * 2]); y0 = Math.min(y0, f[q * 2 + 1]); y1 = Math.max(y1, f[q * 2 + 1]); }
+    box = { x0, x1, y0, y1, sc: Math.min(CW * .7 / (x1 - x0), CH * .5 / (y1 - y0)) };
+    $("#vd-mo").innerHTML = mouth(v.p); $("#vd-h").textContent = v.h; $("#vd-sh").textContent = v.sh;
+    $("#vd-dl").innerHTML = `<dt>Same lips</dt><dd>${v.same}</dd><dt>Agent decides</dt><dd>${v.dec}</dd><dt>On camera</dt><dd>${["", "Almost invisible, audio or context has to fill it", "Visible, but it shares the picture with other sounds", "Clear, a strong anchor for the read"][v.v]}</dd>`;
+    const seq = wordVis(w.replace(/[^a-z]/gi, "").toLowerCase()), cells = [];
+    for (const q of seq) { if (cells.length && cells.at(-1).k === q.k) { cells.at(-1).l += q.l; continue; } cells.push({ ...q }); }
+    $("#vd-word").innerHTML = cells.map((c) => c.k === "H" ? `<span class="sv hid" style="--c:var(--label)">${mouth(BREATH)}<b>${c.l}</b><small>breath</small></span>`
+      : `<span class="sv${c.k === k ? " on" : ""}" style="--c:${V[c.k].c}">${mouth(V[c.k].p)}<b>${c.l}</b><small>${V[c.k].h}</small></span>`).join("");
+    $("#vd-cap").innerHTML = `Real lip points from the NATO pool camera. Trudeau says <b>"${w}"</b>, played at half speed, 40 points per frame from the face mesh.`;
+    if (!dlg.open) dlg.showModal();
+    t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
+  }
+  function draw(now) {
+    if (!dlg.open) return;
+    const n = clip.length, hold = 10, fi = Math.floor(Math.max(0, now - t0) / 1000 * H.fps * 0.5) % (n + hold), i = Math.min(n - 1, fi), { f, inW } = clip[i];
+    g.clearRect(0, 0, CW, CH);
+    g.strokeStyle = "rgba(143,202,255,.10)"; g.lineWidth = 1; g.beginPath();
+    for (let x = 0; x <= CW; x += 40) { g.moveTo(x, 0); g.lineTo(x, CH); } for (let y = 0; y <= CH; y += 40) { g.moveTo(0, y); g.lineTo(CW, y); } g.stroke();
+    const ox = CW / 2 - (box.x0 + box.x1) / 2 * box.sc, oy = CH * .42 - (box.y0 + box.y1) / 2 * box.sc, X = (q) => ox + f[q * 2] * box.sc, Y = (q) => oy + f[q * 2 + 1] * box.sc;
+    const poly = (a, b) => { g.beginPath(); for (let q = a; q < b; q++) (q === a ? g.moveTo : g.lineTo).call(g, X(q), Y(q)); g.closePath(); };
+    const col = getComputedStyle(dlg).getPropertyValue("--c").trim(), cc = col.startsWith("var(") ? getComputedStyle(document.documentElement).getPropertyValue(col.slice(4, -1)).trim() : col;
+    poly(0, 20); g.fillStyle = "rgba(143,202,255,.12)"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 4; g.shadowColor = cc; g.shadowBlur = inW ? 24 : 8; g.stroke(); g.shadowBlur = 0;
+    poly(20, 40); g.fillStyle = "rgba(0,4,12,.88)"; g.fill(); g.strokeStyle = cc; g.lineWidth = 3; g.stroke();
+    g.strokeStyle = "rgba(143,202,255,.35)"; g.lineWidth = 1.2; g.beginPath(); for (let q = 0; q < 20; q++) { g.moveTo(X(q), Y(q)); g.lineTo(X(20 + q), Y(20 + q)); } g.stroke();
+    for (let q = 0; q < 40; q++) { g.beginPath(); g.arc(X(q), Y(q), q < 20 ? 6 : 4.6, 0, 7); g.fillStyle = q < 20 ? "#fff" : cc; g.fill(); }
+    // mouth-open curve for the whole clip with a playhead
+    const gx0 = 40, gx1 = CW - 40, gy0 = CH - 26, gh = 70, A = clip.map((c) => ap(c.f)), am = Math.max(0.2, ...A);
+    clip.forEach((c, j) => { if (!c.inW) return; const x = gx0 + j / (n - 1) * (gx1 - gx0); g.fillStyle = "rgba(143,202,255,.10)"; g.fillRect(x - (gx1 - gx0) / (n - 1) / 2, gy0 - gh, (gx1 - gx0) / (n - 1), gh); });
+    g.beginPath(); A.forEach((v, j) => { const x = gx0 + j / (n - 1) * (gx1 - gx0), y = gy0 - Math.sqrt(v / am) * gh; j ? g.lineTo(x, y) : g.moveTo(x, y); }); g.strokeStyle = cc; g.lineWidth = 3; g.stroke();
+    const px = gx0 + i / (n - 1) * (gx1 - gx0); g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.moveTo(px, gy0 - gh - 6); g.lineTo(px, gy0 + 4); g.stroke();
+    g.font = "600 20px Geist Mono, monospace"; g.fillStyle = "#d3e6ff"; g.fillText("mouth open", gx0, gy0 - gh - 12); g.fillText(ap(f).toFixed(2), gx1 - 50, gy0 - gh - 12);
+    raf = requestAnimationFrame(draw);
+  }
+  const close = () => { dlg.close(); cancelAnimationFrame(raf); };
+  const pick = (e) => { const el = e.target.closest("[data-k]"); if (el && V[el.dataset.k] && EX[el.dataset.k]) open(el.dataset.k); };
+  $("#vmap").addEventListener("click", pick); $("#strip").addEventListener("click", pick);
+  for (const box of [$("#vmap"), $("#strip")]) box.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e); } });
+  $("#vd-x").addEventListener("click", close);
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", () => cancelAnimationFrame(raf));
+  $("#vd-prev").addEventListener("click", () => open(KEYS[(KEYS.indexOf(cur) + KEYS.length - 1) % KEYS.length]));
+  $("#vd-next").addEventListener("click", () => open(KEYS[(KEYS.indexOf(cur) + 1) % KEYS.length]));
+  $("#vd-try").addEventListener("click", () => { close(); const i = $("#tin"); i.scrollIntoView({ block: "center" }); i.focus(); i.select(); });
+  const fromHash = () => { const m = location.hash.match(/^#shape-([a-z]+)$/i); const k = m && KEYS.find((q) => q.toLowerCase() === m[1].toLowerCase()); if (k) { $("#visemes").scrollIntoView(); open(k); } };
+  fromHash(); addEventListener("hashchange", fromHash);
+})();
+
+/* ---------- method chips jump to their tool ---------- */
+document.querySelectorAll(".fs .t span").forEach((sp) => {
+  const name = sp.textContent.trim(), id = "t-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), tag = /^\[(LA|L|A|C)\]$/.test(name);
+  if (!tag && !document.getElementById(id)) return;
+  const a = document.createElement("a"); a.href = tag ? "#prompt" : "#" + id; a.textContent = name; sp.replaceWith(a);
+  if (!tag) a.addEventListener("click", (e) => { e.preventDefault(); const c = document.getElementById(id); c.scrollIntoView({ behavior: "smooth", block: "center" }); c.classList.add("flash"); setTimeout(() => c.classList.remove("flash"), 1800); });
+});
 
 /* ---------- prompt copy ---------- */
 $("#copy").addEventListener("click", async () => {
