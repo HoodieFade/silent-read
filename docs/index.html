@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Read · your AI agent reads lips through the noise</title>
+<meta name="description" content="17 free open-source tools, a map of what lips show and hide, and one prompt that turns your AI agent into a lip reader for any video.">
+<meta property="og:title" content="Silent Read · your AI agent reads lips through the noise">
+<meta property="og:description" content="What every mouth shape gives away, 17 free tools and the full lip-reading prompt.">
+<meta property="og:image" content="https://hoodiefade.github.io/silent-read/cover.png">
+<meta property="og:url" content="https://hoodiefade.github.io/silent-read/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hoodiefade.github.io/silent-read/cover.png">
+<link rel="icon" href="avatar.jpg">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=geist:400,500,600,700|geist-mono:400,500,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --bg2:#030711; --glass:rgba(10,18,32,.62); --glass2:rgba(16,28,48,.55); --line:rgba(143,202,255,.16); --line2:rgba(143,202,255,.28);
+  --ink:#fff; --ink2:#d3e6ff; --label:#8fcaff; --ice:#8fcaff; --blue:#4a95ff; --deep:#1f5aa8;
+  --star:#ffd9a0; --amber:#ffc46b; --violet:#a99bff; --teal:#6fe0c8; --rose:#ff9ec0;
+  --s1:#ffd23f; --s2:#e8a33d; --s3:#b9793a;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px;position:relative}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,nav,footer{position:relative;z-index:1}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;height:66px;gap:34px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(143,202,255,.55),0 0 22px rgba(143,202,255,.35)}
+.xl{width:15px;height:15px;flex:none}
+nav .cta{margin-left:auto;display:flex;gap:10px}
+.follow{position:relative}
+.follow:after{content:"";position:absolute;inset:-1px;border-radius:999px;box-shadow:0 0 0 3px rgba(143,202,255,.9);animation:ring 1.8s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.45)}}
+.btn.follow{box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 34px rgba(143,202,255,.55)}
+.me{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 8px;margin:-6px 0 26px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line2);backdrop-filter:blur(10px);transition:border-color .2s,background .2s}
+.me:hover{border-color:var(--ice);background:rgba(143,202,255,.1)}
+.me img{width:54px;height:54px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(143,202,255,.6),0 0 26px rgba(143,202,255,.4)}
+.me .mt b{display:block;font-size:18px;font-weight:650;letter-spacing:-.01em}
+.me .mt small{display:block;font-size:14px;color:var(--ink2)}
+.fbtn{display:inline-flex;align-items:center;gap:8px;margin-left:6px;background:#fff;color:#000;font-weight:650;font-size:15.5px;border-radius:999px;padding:0 20px;height:46px;box-shadow:0 0 34px rgba(143,202,255,.6)}
+.end .every{margin-top:18px;font-size:19px;color:#fff;font-weight:600}
+.bigfollow{white-space:nowrap;display:inline-flex;align-items:center;gap:16px;height:76px;padding:0 30px 0 8px;border-radius:999px;background:#fff;color:#000;font-weight:650;font-size:22px;letter-spacing:-.01em;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 60px rgba(143,202,255,.6);transition:transform .15s}
+.bigfollow:hover{transform:translateY(-2px)}
+.bigfollow img{width:60px;height:60px;border-radius:50%;display:block}
+.bigfollow .xl{width:20px;height:20px}
+.end .actions{align-items:center;flex-wrap:wrap}
+.fme{display:flex;width:max-content;max-width:100%;align-items:center;gap:12px;margin-bottom:16px}
+.fme img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(143,202,255,.5)}
+.fme b{display:block;color:#fff;font-size:16px}
+.fme small{display:block;font-size:13.5px;color:var(--ink2)}
+footer a.fme{text-decoration:none}
+footer .btn{text-decoration:none;color:#000}
+footer .also{margin-top:16px}
+#toast{position:fixed;z-index:40;left:50%;bottom:22px;transform:translate(-50%,160%);visibility:hidden;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(10,18,32,.92);border:1px solid var(--line2);backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(74,149,255,.3);font-weight:600;transition:transform .35s cubic-bezier(.2,1.3,.4,1);width:max-content;max-width:calc(100% - 24px)}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+#toast a{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;border-radius:999px;padding:5px 18px 5px 5px;font-weight:650;white-space:nowrap}
+#toast a img{width:30px;height:30px;border-radius:50%}
+nav .links{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--ink2)}
+nav .links a:hover{color:#fff}
+nav .cta{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15.5px;transition:transform .15s,box-shadow .2s;white-space:nowrap;cursor:pointer;border:0;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn.white{background:#fff;color:#000;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 10px 40px rgba(143,202,255,.35)}
+.btn.glass{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--line2);backdrop-filter:blur(10px)}
+.btn.small{height:38px;padding:0 16px;font-size:14px}
+.btn svg{width:16px;height:16px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 96px;min-height:860px}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero .glowfloor{position:absolute;left:50%;bottom:-420px;width:1500px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(74,149,255,.22),rgba(31,90,168,.08) 55%,transparent);pointer-events:none}
+.reeds{position:absolute;right:0;top:0;bottom:0;width:58%;pointer-events:none;
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.075) 0,rgba(255,255,255,.012) 12px,rgba(255,255,255,0) 20px,rgba(143,202,255,.03) 28px,rgba(255,255,255,.075) 30px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 80%,transparent)}
+.hero .wrap{display:grid;grid-template-columns:1fr 600px;gap:52px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line2);font-size:14px;font-weight:500;color:var(--ink2);backdrop-filter:blur(10px)}
+.pill b{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#000;font-weight:650;font-size:12px;border-radius:999px;padding:3px 10px 3px 8px}
+.pill b svg{width:12px;height:12px}
+h1{font-size:80px;line-height:.96;letter-spacing:-.048em;font-weight:650;margin:22px 0 22px}
+h1 em{font-style:normal;background:linear-gradient(96deg,#fff 0%,#cfe6ff 30%,var(--ice) 60%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 60px rgba(143,202,255,.25)}
+.lead{font-size:20px;line-height:1.45;color:var(--ink2);max-width:540px}
+.hero .actions{display:flex;gap:12px;margin:32px 0 36px}
+.built{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:500;color:var(--ink2)}
+.built span.l{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:5px 10px 5px 6px;color:#fff;backdrop-filter:blur(8px)}
+.built img{width:20px;height:20px;border-radius:5px;background:#fff}
+
+/* agent window */
+.win{position:relative;background:var(--glass);border-radius:24px;border:1px solid var(--line2);box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 50px 120px rgba(0,0,0,.7),0 0 80px rgba(74,149,255,.18);overflow:hidden;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.win:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+.bar{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;display:block;background:rgba(255,255,255,.18)}
+.bar i:first-child{background:#fff}
+.bar .t{margin-left:12px;font-family:var(--mono);font-size:13px;color:var(--ink2)}
+.bar .chip{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;font-weight:600;color:#000;background:var(--ice);border-radius:999px;padding:3px 10px}
+.bar .chip:before{content:"";width:7px;height:7px;border-radius:50%;background:#000;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.chat{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.u{align-self:flex-end;max-width:86%;background:rgba(143,202,255,.12);border:1px solid var(--line);border-radius:18px 18px 6px 18px;padding:11px 13px;font-size:15px;line-height:1.4}
+.file{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.35);border-radius:12px;padding:7px 10px;margin-bottom:8px;border:1px solid var(--line)}
+.file .ic{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#fff,var(--ice));display:grid;place-items:center}
+.file .ic svg{width:18px;height:18px}
+.file b{font-family:var(--mono);font-size:13px;font-weight:600}
+.file small{font-family:var(--mono);font-size:12px;color:var(--label);margin-left:auto}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.step{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:8px;padding:5px 2px;font-size:13.5px;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.step.on{opacity:1;transform:none}
+.step .st{width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+.step .st.spin{border:2px solid rgba(143,202,255,.25);border-top-color:var(--ice);animation:spin .8s linear infinite}
+.step .st.ok{background:var(--ice)}
+.step .st.ok svg{width:10px;height:10px}
+.step .v{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ice)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scope{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 40%,rgba(31,90,168,.28),rgba(0,0,0,.6))}
+.scope canvas{display:block;width:100%;height:200px}
+.scope .lab{position:absolute;left:10px;top:9px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#000;background:var(--ice);border-radius:6px;padding:1px 7px}
+.scope .rd{position:absolute;right:10px;top:9px;display:flex;gap:6px}
+.scope .rd span{font-family:var(--mono);font-size:12px;font-weight:600;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--ink2)}
+.scope .rd span b{color:#fff}
+.scope .vis{position:absolute;left:10px;bottom:9px;font-family:var(--mono);font-size:22px;font-weight:600;color:#fff;text-shadow:0 0 18px rgba(143,202,255,.8)}
+.tr{border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);padding:11px 13px;min-height:86px}
+.tr .hd{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-family:var(--mono);font-size:11.5px;color:var(--label)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.tag b{background:var(--c);color:#120a00;border-radius:4px;padding:1px 6px}
+.tag span{color:var(--c)}
+.tr .ws{font-family:var(--mono);font-size:15px;font-weight:600;line-height:1.75;letter-spacing:.01em}
+.tr .ws i{font-style:normal;padding:0 1px;border-bottom:2px solid var(--ice);margin-right:7px}
+.tr .ws i.l{border-bottom:2px dotted #fff}
+.tr .ws i.now{background:var(--s1);color:#120a00;border-radius:3px;border-bottom-color:transparent}
+.tr .ws u{display:inline-block;width:9px;height:17px;background:var(--s1);vertical-align:-3px;animation:blink 1s infinite;text-decoration:none}
+.legend{display:flex;gap:14px;margin-left:auto}
+.legend em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.legend em:before{content:"";width:16px;border-bottom:2px solid var(--ice)}
+.legend em.l:before{border-bottom:2px dotted #fff}
+.cap{font-size:13.5px;color:var(--ink2);margin-top:14px;padding-left:6px;display:flex;gap:8px;align-items:center}
+.cap svg{width:16px;height:16px;flex:none}
+
+/* sections */
+section{padding:120px 0 0}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:999px;padding:6px 14px 6px 10px;color:#fff}
+.kick svg{width:14px;height:14px}
+h2{font-size:56px;line-height:1.02;letter-spacing:-.042em;font-weight:650;margin:16px 0 18px;max-width:920px}
+h2 em{font-style:normal;color:var(--ice)}
+.sub{overflow-wrap:anywhere;font-size:19px;color:var(--ink2);max-width:780px;line-height:1.5}
+
+/* viseme map */
+.when{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 18px}
+.when button{font:inherit;font-size:15px;font-weight:600;height:42px;padding:0 17px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.when button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.when button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.vmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.vm{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px 20px 20px;display:flex;flex-direction:column;backdrop-filter:blur(14px);transition:border-color .25s,transform .25s}
+.vm:hover{border-color:var(--c);transform:translateY(-2px)}
+.vm[hidden]{display:none}
+.vm .tp{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.vm .mo{width:104px;height:70px;flex:none;border-radius:12px;background:radial-gradient(90% 90% at 50% 40%,color-mix(in srgb,var(--c) 22%,transparent),rgba(0,0,0,.4));border:1px solid var(--line);display:grid;place-items:center}
+.vm .mo svg{width:92px;height:60px}
+.vm h4{font-size:23px;font-weight:650;letter-spacing:-.02em;font-family:var(--mono)}
+.vm .sh{font-size:14.5px;color:var(--ink2);line-height:1.35}
+.vm .meter{display:flex;gap:4px;margin-left:auto;align-self:flex-start;margin-top:4px}
+.vm .meter i{width:6px;height:18px;border-radius:2px;background:rgba(143,202,255,.18)}
+.vm .meter i.on{background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
+.vm dl{display:grid;grid-template-columns:92px 1fr;gap:8px 10px;font-size:14.5px;line-height:1.42}
+.vm dt{font-weight:650;font-size:13px;line-height:1.6;color:var(--c)}
+.vm dd{overflow-wrap:anywhere}
+.vm dd b{font-family:var(--mono);font-weight:600;color:#fff}
+.vm .badge{position:absolute;right:16px;bottom:16px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;color:#000;background:var(--c)}
+
+/* try */
+.try{margin-top:22px;background:var(--glass);border:1px solid var(--line2);border-radius:24px;padding:26px 28px;backdrop-filter:blur(16px)}
+.try h3{font-size:26px;font-weight:650;letter-spacing:-.025em}
+.try p.s{font-size:15.5px;color:var(--ink2);margin-top:4px}
+.try input{margin-top:18px;width:100%;height:56px;border-radius:14px;border:1.5px solid var(--line2);background:rgba(0,0,0,.45);color:#fff;font:600 19px var(--mono);padding:0 18px;outline:none}
+.try input:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(143,202,255,.15)}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;min-height:96px}
+.sv{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 8px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);min-width:62px}
+.sv svg{width:60px;height:39px}
+.sv b{font:600 13px var(--mono);color:#fff}
+.sv small{font:600 10.5px var(--mono);color:var(--c)}
+.sv.hid{border-style:dashed;opacity:.85}
+.sv.gap{min-width:14px;padding:0;border:0;background:none}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stats span{font-size:14.5px;font-weight:600;border-radius:999px;padding:6px 13px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.stats span b{font-family:var(--mono);color:var(--ice);margin-right:4px}
+.note{font-size:13.5px;color:var(--ink2);margin-top:12px}
+
+/* method */
+.flow6{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fs{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(14px);overflow:hidden}
+.fs:after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent)}
+.fs .no{font:600 13px var(--mono);color:#000;background:var(--c);border-radius:8px;padding:3px 9px;display:inline-block}
+.fs h4{font-size:22px;font-weight:650;letter-spacing:-.02em;margin:14px 0 6px}
+.fs p{font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.fs .t{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.fs .t span{font:600 12px var(--mono);border-radius:7px;padding:3px 8px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.nums{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.num{background:linear-gradient(180deg,rgba(143,202,255,.10),rgba(143,202,255,.02));border:1px solid var(--line2);border-radius:20px;padding:20px 22px}
+.num b{display:block;font-size:44px;font-weight:650;letter-spacing:-.04em;line-height:1.05;color:#fff;text-shadow:0 0 30px rgba(143,202,255,.35)}
+.num p{font-size:14.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
+.num a{color:var(--ice);font-weight:600}
+.trap{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;background:linear-gradient(120deg,rgba(255,196,107,.14),rgba(255,158,192,.08));border:1px solid rgba(255,196,107,.35);border-radius:22px;padding:24px 26px}
+.trap .ic{width:46px;height:46px;border-radius:12px;background:var(--amber);display:grid;place-items:center}
+.trap .ic svg{width:24px;height:24px}
+.trap h4{font-size:21px;font-weight:650;letter-spacing:-.02em;margin-bottom:6px}
+.trap p{font-size:16px;color:#ffeedd;line-height:1.5}
+.case{margin-top:22px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:26px;backdrop-filter:blur(14px)}
+.case h3{font-size:24px;font-weight:650;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
+.case p{font-size:15.5px;line-height:1.5;color:var(--ink2);margin-top:8px}
+.case ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.case li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:15px}
+.case li b{font:600 18px var(--mono);color:#fff;min-width:96px}
+
+/* stack */
+.groups{margin-top:48px;display:flex;flex-direction:column;gap:36px}
+.gh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.gh .gi{width:42px;height:42px;border-radius:12px;background:var(--c);display:grid;place-items:center;box-shadow:0 0 30px color-mix(in srgb,var(--c) 45%,transparent)}
+.gh .gi svg{width:22px;height:22px}
+.gh h3{font-size:26px;font-weight:650;letter-spacing:-.025em;color:var(--c)}
+.gh p{font-size:16px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,rgba(10,18,32,.7)),rgba(10,18,32,.6) 60%);border-radius:18px;border:1px solid var(--line);padding:18px;transition:transform .2s,box-shadow .2s,border-color .2s;backdrop-filter:blur(12px)}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 40px color-mix(in srgb,var(--c) 18%,transparent);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.card .hd{display:flex;align-items:center;gap:11px;margin-bottom:10px;padding-right:30px}
+.logo{width:44px;height:44px;border-radius:11px;background:#fff;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.card h4{font-size:17.5px;font-weight:650;letter-spacing:-.015em;line-height:1.15}
+.card .own{font-family:var(--mono);font-size:12px;color:var(--label);overflow-wrap:anywhere}
+.card .hd>div{min-width:0}
+.card p{font-size:14.5px;line-height:1.45;flex:1;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:12px;font-weight:600;border-radius:7px;padding:3px 8px;background:color-mix(in srgb,var(--c) 16%,transparent);color:color-mix(in srgb,var(--c) 85%,#fff)}
+.card .go{position:absolute;right:16px;top:18px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:background .2s}
+.card:hover .go{background:var(--c)}
+.card .go svg{width:14px;height:14px}
+.card:hover .go svg path{stroke:#000}
+.scan{margin-top:22px;display:inline-flex;gap:8px;align-items:center;font-size:14.5px;font-weight:600;color:#000;background:var(--teal);border-radius:999px;padding:7px 14px}
+.scan svg{width:16px;height:16px}
+
+/* how */
+.how{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hw{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(14px)}
+.hw .no{font:700 30px var(--mono);color:transparent;-webkit-text-stroke:1.2px var(--ice);line-height:1}
+.hw h4{font-size:21px;font-weight:650;letter-spacing:-.02em;margin:12px 0 6px}
+.hw p{font-size:15.5px;line-height:1.45;color:var(--ink2)}
+.hw code{font:600 13px var(--mono);background:rgba(143,202,255,.12);color:#fff;border-radius:6px;padding:1px 6px}
+.faq{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fq{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.fq h5{font-size:17px;font-weight:650;margin-bottom:4px}
+.fq p{font-size:15px;color:var(--ink2);line-height:1.45;overflow-wrap:anywhere}
+.fq a{color:var(--ice);font-weight:600}
+.safe{margin-top:14px;display:flex;gap:14px;align-items:center;background:rgba(111,224,200,.08);border:1px solid rgba(111,224,200,.35);border-radius:18px;padding:16px 20px;font-size:15.5px}
+.safe svg{width:24px;height:24px;flex:none}
+
+/* prompt */
+.pwin{margin-top:40px;background:var(--glass);border-radius:24px;border:1px solid var(--line2);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 80px rgba(74,149,255,.12);overflow:hidden;backdrop-filter:blur(20px)}
+.pwin .bar{height:58px}
+.pwin .bar .t{font-size:14px;color:#fff}
+.pwin .bar .btn{margin-left:auto}
+.ptext{padding:26px 30px 30px;font-family:var(--mono);font-size:14.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink2);max-height:760px;overflow:auto}
+.ptext .h{color:#fff;font-weight:600}
+.ptext .k{color:var(--ice);font-weight:600}
+.ptext .r{color:var(--amber)}
+.copied{background:var(--teal)!important;color:#000!important}
+
+.end{margin:120px 0 0;position:relative;overflow:hidden;border-radius:28px;padding:60px;border:1px solid var(--line2);background:radial-gradient(80% 140% at 50% 120%,rgba(74,149,255,.55),rgba(31,90,168,.25) 45%,rgba(0,0,0,.2) 75%),#02060e}
+.end canvas{position:absolute;inset:0;width:100%;height:100%}
+.end .in{position:relative}
+.end h2{margin:0 0 12px;font-size:54px}
+.end p{font-size:19px;max-width:680px;color:var(--ink2)}
+.end .actions{display:flex;gap:12px;margin-top:26px}
+footer{padding:60px 0 70px;font-size:14.5px;color:var(--ink2)}
+footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+footer a{color:#fff;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(143,202,255,.4)}
+footer .src{display:flex;flex-direction:column;gap:5px}
+footer h5{font-size:14px;color:#fff;font-weight:650;margin-bottom:6px}
+
+@media (max-width:1100px){
+  .hero .wrap{grid-template-columns:1fr}
+  h1{font-size:60px}
+  nav .links{display:none}
+  .vmap,.flow6,.how{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  .case{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  h1{font-size:46px}
+  h2{font-size:38px}
+  .vmap,.flow6,.how,.cards,.nums,.faq{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .end{padding:34px}
+  .end h2{font-size:36px}
+  footer .wrap{grid-template-columns:1fr}
+  .hero .actions,.end .actions{flex-direction:column}
+  .legend{display:none}
+  .getp{display:none}
+  .me{flex-wrap:wrap;border-radius:24px;padding:10px}
+  .bigfollow{height:64px;font-size:17px;gap:10px;padding:0 20px 0 6px;white-space:nowrap}
+  #toast>span{display:none}
+  #toast{padding:6px}
+  .bigfollow img{width:52px;height:52px}
+  .scope .rd{top:36px}
+  .ptext{padding:20px 18px;font-size:13px}
+  .file small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="https://x.com/HoodieFade_" target="_blank" rel="noopener" aria-label="HoodieFade on X"><img src="avatar.jpg" alt="" width="40" height="40">@HoodieFade_</a>
+    <div class="links">
+      <a href="#visemes">Mouth map</a>
+      <a href="#method">How it reads</a>
+      <a href="#stack">17 tools</a>
+      <a href="#how">How to use</a>
+      <a href="#prompt">Prompt</a>
+    </div>
+    <div class="cta"><a class="btn glass small getp" href="#prompt">Get the prompt</a><a class="btn white small follow" href="https://x.com/intent/follow?screen_name=HoodieFade_" target="_blank" rel="noopener"><svg class="xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>Follow</a></div>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="glowfloor"></div>
+  <div class="reeds"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.3 4.7L12 6l-4.7 1.3L6 12 4.7 7.3 0 6l4.7-1.3z" fill="#000"/></svg>GPT-6.3 Astra</b>or any agent with a terminal</span>
+      <h1>Read lips<br><em>through the noise</em></h1>
+      <p class="lead">The mic drowned in the crowd. The mouth kept talking. One prompt and 17 free tools turn your AI agent into a lip reader for any video, and every word tells you if it came from the lips, the sound or both.</p>
+      <div class="actions">
+        <a class="btn white" href="#prompt"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="9" height="9" rx="2" stroke="#000" stroke-width="1.6"/><path d="M11 4.5V3.5a1.5 1.5 0 0 0-1.5-1.5h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11h1" stroke="#000" stroke-width="1.6"/></svg>Copy the prompt</a>
+        <a class="btn glass" href="#visemes">What lips give away</a>
+      </div>
+      <a class="me" href="https://x.com/intent/follow?screen_name=HoodieFade_" target="_blank" rel="noopener"><img src="avatar.jpg" alt="" width="54" height="54"><span class="mt"><b>@HoodieFade_</b><small>I post AI tools like this every day</small></span><span class="fbtn follow"><svg class="xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>Follow</span></a>
+      <div class="built">Runs on
+        <span class="l"><img src="https://github.com/google-ai-edge.png?size=60" alt="">MediaPipe</span>
+        <span class="l"><img src="https://github.com/mpc001.png?size=60" alt="">Auto-AVSR</span>
+        <span class="l"><img src="https://github.com/openai.png?size=60" alt="">Whisper</span>
+        <span class="l"><img src="https://github.com/TaoRuijie.png?size=60" alt="">TalkNet</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="win" aria-label="Example run of the prompt">
+        <div class="bar"><i></i><i></i><i></i><span class="t">agent · silent read</span><span class="chip">reading</span></div>
+        <div class="chat">
+          <div class="u">
+            <div class="file"><span class="ic"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="11" height="12" rx="2.5" stroke="#000" stroke-width="1.7"/><path d="M13 8.5l5-3v9l-5-3z" stroke="#000" stroke-width="1.7" stroke-linejoin="round"/></svg></span><b>nato-reception.mp4</b><small>1080p · pool camera</small></div>
+            Nobody can hear them over the crowd. Read what the man in front says.
+          </div>
+          <div class="steps" id="steps">
+            <div class="step"><span class="st"></span><span>Faces locked</span><span class="v">4 · 2 readable</span></div>
+            <div class="step"><span class="st"></span><span>Active speaker</span><span class="v">SUBJECT 1</span></div>
+            <div class="step"><span class="st"></span><span>Crowd noise</span><span class="v">voice buried</span></div>
+            <div class="step"><span class="st"></span><span>Mouth crop</span><span class="v">96 → 88 px</span></div>
+            <div class="step"><span class="st"></span><span>Lip points</span><span class="v">40 / frame</span></div>
+            <div class="step"><span class="st"></span><span>Look-alikes</span><span class="v">p·b·m checked</span></div>
+          </div>
+          <div class="scope">
+            <canvas id="lips" width="1128" height="400"></canvas>
+            <span class="lab">SUBJECT 1 · LIP LOCK</span>
+            <div class="rd"><span>gap <b id="r-gap">0.00</b></span><span>width <b id="r-w">0</b></span><span>t <b id="r-t">00:00.0</b></span></div>
+            <span class="vis" id="r-vis">/–/</span>
+          </div>
+          <div class="tr">
+            <div class="hd"><span class="tag" style="--c:var(--s1)"><b>SUBJECT 1</b><span>TRUDEAU</span></span><span class="legend"><em>lips + audio</em><em class="l">lips only</em></span></div>
+            <div class="ws" id="ws"></div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="#8fcaff" stroke-width="1.5"/><path d="M8 7v4.2M8 4.8v.2" stroke="#8fcaff" stroke-width="1.6" stroke-linecap="round"/></svg>Real lip points of Justin Trudeau from the NATO reception pool camera, tracked frame by frame with a 478-point face mesh.</p>
+    </div>
+  </div>
+</header>
+
+<section id="visemes">
+  <div class="wrap">
+    <span class="kick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.4 5.6L14 7l-5.6 1.4L7 14 5.6 8.4 0 7l5.6-1.4z" fill="#8fcaff"/></svg>Mouth map</span>
+    <h2>What lips show, <em>and what they hide</em></h2>
+    <p class="sub">A lip reader never sees sounds. It sees mouth shapes, and several sounds share one shape. These 12 shapes are everything the camera gets. The prompt makes your agent check every word against them before it writes it down.</p>
+    <div class="when" role="group" aria-label="Filter mouth shapes">
+      <button aria-pressed="true" data-f="all">All 12</button>
+      <button aria-pressed="false" data-f="seen">Clear on camera</button>
+      <button aria-pressed="false" data-f="same">Look the same</button>
+      <button aria-pressed="false" data-f="hid">Hidden inside</button>
+    </div>
+    <div class="vmap" id="vmap"></div>
+
+    <div class="try">
+      <h3>Type a line, see what the camera sees</h3>
+      <p class="s">Mouth shapes from the spelling. Dashed boxes are sounds made inside the mouth, the lips give nothing away there.</p>
+      <input id="tin" value="You just watched his team's jaws drop to the floor" aria-label="Sentence to turn into mouth shapes" spellcheck="false">
+      <div class="strip" id="strip"></div>
+      <div class="stats" id="tstats"></div>
+      <p class="note">This is why the agent never trusts lips alone on a single word. "Bat", "mat" and "pat" are one picture. Grammar, the topic and any scrap of sound pick the word.</p>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <span class="kick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.4 5.6L14 7l-5.6 1.4L7 14 5.6 8.4 0 7l5.6-1.4z" fill="#8fcaff"/></svg>How it reads</span>
+    <h2>From a noisy clip <em>to a tagged transcript</em></h2>
+    <p class="sub">The prompt walks your agent through six moves, and open models do the heavy part of each one.</p>
+    <div class="flow6">
+      <div class="fs" style="--c:var(--ice)"><span class="no">01</span><h4>Get the real pixels</h4><p>The original file at full resolution, cut into shots. A screen recording or a re-upload smears the exact frames the mouth lives in.</p><div class="t"><span>yt-dlp</span><span>FFmpeg</span></div></div>
+      <div class="fs" style="--c:var(--violet)"><span class="no">02</span><h4>Lock every face</h4><p>478 points per face per frame. Each person becomes SUBJECT 1, 2, 3 with mouth width, head turn and anything in front of the lips logged.</p><div class="t"><span>MediaPipe</span><span>face-alignment</span></div></div>
+      <div class="fs" style="--c:var(--amber)"><span class="no">03</span><h4>Find who talks</h4><p>A mouth that opens while the voice band rises is speaking. An active-speaker model scores every face, so a laugh or a sip never turns into words.</p><div class="t"><span>TalkNet-ASD</span><span>Light-ASD</span></div></div>
+      <div class="fs" style="--c:var(--teal)"><span class="no">04</span><h4>Squeeze the audio</h4><p>Crowd noise goes down, speech regions get marked, and whatever words survive get a timestamp each. Even a broken scrap of sound helps the lips.</p><div class="t"><span>DeepFilterNet</span><span>Silero VAD</span><span>WhisperX</span></div></div>
+      <div class="fs" style="--c:var(--rose)"><span class="no">05</span><h4>Read the mouth</h4><p>An 88 by 88 pixel patch around the lips goes into a model trained on thousands of hours of talking faces. It returns several sentence candidates, not one.</p><div class="t"><span>Auto-AVSR</span><span>VSR 6 languages</span></div></div>
+      <div class="fs" style="--c:#fff"><span class="no">06</span><h4>Fuse and check</h4><p>Lips and sound meet on one timeline. Look-alike words get resolved by context and tagged, so you always see which words came from the mouth alone.</p><div class="t"><span>[LA]</span><span>[L]</span><span>[A]</span><span>[C]</span></div></div>
+    </div>
+
+    <div class="nums">
+      <div class="num"><b>20.3%</b><p>word error from lips alone on the LRS3 test, best <a href="https://github.com/mpc001/auto_avsr" target="_blank" rel="noopener">Auto-AVSR</a> checkpoint</p></div>
+      <div class="num"><b>1.0%</b><p>word error from clean audio on the same test, which is why every scrap of sound gets used</p></div>
+      <div class="num"><b>88 px</b><p>the square of mouth the model actually reads, cut from a 96 px crop around the lips</p></div>
+      <div class="num"><b>6</b><p>lip-reading languages, English, Mandarin, Spanish, French, Portuguese, Italian</p></div>
+    </div>
+
+    <div class="trap">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l10 18H2z" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.2" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <div><h4>Never "enhance" the face first</h4><p>Face restorers and AI upscalers (GFPGAN, CodeFormer, Real-ESRGAN) paint a new mouth over the old one. The lips look sharper and say something else. The prompt forbids them, the agent reads the original pixels or nothing.</p></div>
+    </div>
+
+    <div class="case">
+      <div>
+        <h3>The NATO clip, measured</h3>
+        <p>One pool camera, a palace hall full of people talking over each other, and the voices you want sitting under all of it.</p>
+        <p>Four faces in frame. Macron stands with his back to the lens and Rutte shows a profile, so two mouths are left to read. The face mesh locks both, and the mouth-open curve shows exactly when each one talks.</p>
+      </div>
+      <ul>
+        <li><b>4 → 2</b>faces in frame, readable mouths</li>
+        <li><b>35–50 px</b>Trudeau's mouth width in the 1080p frame</li>
+        <li><b>57</b>frames of Johnson's lips before he turns away</li>
+        <li><b>40</b>lip points per frame drive the shapes above</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <span class="kick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.4 5.6L14 7l-5.6 1.4L7 14 5.6 8.4 0 7l5.6-1.4z" fill="#8fcaff"/></svg>17 free tools</span>
+    <h2>Everything the agent installs, <em>all open source</em></h2>
+    <p class="sub">Five jobs, seventeen repos. The prompt allows these and nothing else, and model weights come only from the links in each repo's own README.</p>
+    <div class="groups" id="groups"></div>
+    <span class="scan"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5l5.5 2v4.2c0 3.4-2.3 5.8-5.5 6.8-3.2-1-5.5-3.4-5.5-6.8V3.5z" stroke="#000" stroke-width="1.5"/><path d="M5.5 8l1.8 1.8L10.8 6" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All 17 passed our repo safety scan, 0 red flags</span>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <span class="kick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.4 5.6L14 7l-5.6 1.4L7 14 5.6 8.4 0 7l5.6-1.4z" fill="#8fcaff"/></svg>How to use</span>
+    <h2>Six steps, <em>from link to transcript</em></h2>
+    <p class="sub">You need an AI agent that can run a terminal on your computer. Codex with GPT-6.3 Astra, Claude Code, Cursor or any other agent that runs commands.</p>
+    <div class="how">
+      <div class="hw"><span class="no">01</span><h4>Pick the clip</h4><p>A YouTube or X link, or a file on your disk. News, press pools, interviews, your own recordings. The bigger the face in frame, the better the read.</p></div>
+      <div class="hw"><span class="no">02</span><h4>Open your agent in a folder</h4><p>Make an empty folder, for example <code>silent-read</code>, and start the agent inside it. Everything it downloads and installs stays there.</p></div>
+      <div class="hw"><span class="no">03</span><h4>Paste the prompt</h4><p>Copy the prompt below. Under it add three lines, the link or path, who to read ("the man on the right"), and the language.</p></div>
+      <div class="hw"><span class="no">04</span><h4>Say yes to the setup</h4><p>The agent shows every install command first and waits. Read the list, it names only the 17 repos on this page. Then type <code>yes</code>.</p></div>
+      <div class="hw"><span class="no">05</span><h4>Let it run the 11 steps</h4><p>Shots, faces, speakers, audio clean-up, lip reading, fusion, look-alike check, context. A GPU makes it fast, a CPU gets there slower.</p></div>
+      <div class="hw"><span class="no">06</span><h4>Read the tags</h4><p>Every word carries <code>[LA]</code>, <code>[L]</code>, <code>[A]</code> or <code>[C]</code>. Ask for the .srt file or the video with burned-in subtitles and SUBJECT labels.</p></div>
+    </div>
+    <div class="faq">
+      <div class="fq"><h5>No GPU on my laptop</h5><p>The agent takes the light path. Who talks comes from the mouth-open curve and the voice band instead of TalkNet, and the lip model reads a 20 to 30 second cut around the moment you care about.</p></div>
+      <div class="fq"><h5>The face is tiny in the shot</h5><p>Get the highest resolution the source has, that matters more than anything else. Never upscale with a face restorer, read the warning above.</p></div>
+      <div class="fq"><h5>The person speaks Spanish</h5><p>Tell the agent the language. Visual_Speech_Recognition_for_Multiple_Languages has models for English, Mandarin, Spanish, French, Portuguese and Italian.</p></div>
+      <div class="fq"><h5>I want it live from my webcam</h5><p><a href="https://github.com/amanvirparhar/chaplin" target="_blank" rel="noopener">Chaplin</a> reads your lips in real time and types what you mouth, fully on your machine.</p></div>
+    </div>
+    <div class="safe"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V5.5z" stroke="#6fe0c8" stroke-width="1.8"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#6fe0c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Public footage, your own recordings, or people who agreed to be filmed. The prompt stops on private people filmed without knowing it, and your video never leaves your computer.</span></div>
+  </div>
+</section>
+
+<section id="prompt">
+  <div class="wrap">
+    <span class="kick"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0l1.4 5.6L14 7l-5.6 1.4L7 14 5.6 8.4 0 7l5.6-1.4z" fill="#8fcaff"/></svg>The prompt</span>
+    <h2>Copy it, paste it, <em>add your video</em></h2>
+    <p class="sub">Eleven steps, six ground rules, four word tags. Written for GPT-6.3 Astra and built on how these repos actually run, their crop sizes, model names and weight links.</p>
+    <div class="pwin">
+      <div class="bar"><i></i><i></i><i></i><span class="t">silent-read-prompt.txt</span><button class="btn white small" id="copy" type="button"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="9" height="9" rx="2" stroke="#000" stroke-width="1.6"/><path d="M11 4.5V3.5a1.5 1.5 0 0 0-1.5-1.5h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11h1" stroke="#000" stroke-width="1.6"/></svg><span>Copy prompt</span></button></div>
+      <div class="ptext" id="ptext"><span class="h">SILENT READ · lip-reading agent</span>
+
+You are my lip-reading analyst. I give you a video. You read what people say from their mouths, pull whatever the audio still carries out of the noise, and fuse both into one transcript where every word shows where it came from.
+
+<span class="h">WHAT I GIVE YOU</span>
+- The video, as a file path or a link.
+- Who to read, "everyone" or a name or a position ("the man on the right").
+- The language. English by default, also Mandarin, Spanish, French, Portuguese, Italian.
+- What I know about the clip (event, place, names). It goes into the context pass, never into the words.
+
+<span class="h">GROUND RULES</span>
+1. Only public footage (news, press pools, public events, interviews), my own recordings, or videos where the people agreed to be filmed. If the video shows private people filmed without knowing it, stop and tell me.
+2. Everything runs on this computer. Never upload my video or audio to any website or API.
+3. Before installing anything, show me the full list of commands and wait for my yes. Use a fresh virtual environment. No admin rights unless I say yes.
+4. Install only from these repos, and model weights only from the links in their own README.
+   yt-dlp/yt-dlp · FFmpeg · google-ai-edge/mediapipe · TaoRuijie/TalkNet-ASD or Junhua-Liao/Light-ASD · mpc001/auto_avsr · mpc001/Visual_Speech_Recognition_for_Multiple_Languages · Rikorose/DeepFilterNet · snakers4/silero-vad · m-bain/whisperX · pyannote/pyannote-audio
+   When a README lists an MD5 for a weight file, check it before loading.
+5. <span class="r">Never invent a word.</span> Every word gets one tag.
+   <span class="k">[LA]</span> lips and audio agree
+   <span class="k">[L]</span> lips only, the audio is lost
+   <span class="k">[A]</span> audio only, the mouth is not visible
+   <span class="k">[C]</span> picked by context between look-alike words, the others listed
+   A stretch nobody can read is written as [unreadable 00:12.4 to 00:13.9] with the reason.
+6. <span class="r">Never run a face restorer or AI upscaler (GFPGAN, CodeFormer, Real-ESRGAN) on the frames.</span> They redraw the mouth and invent shapes that were never there.
+
+<span class="h">STEP 1 · Setup check</span>
+Check Python 3.10 or newer, ffmpeg, GPU or CPU, free disk space. Show me the install list (rule 3). After my yes, install and run each tool's own demo once to prove it works.
+
+<span class="h">STEP 2 · Get the best source</span>
+For a link, download with yt-dlp the best video up to 1080p (higher when the source has it) plus the original audio, no re-encode. Never screen-record. Report resolution, fps, length and audio sample rate.
+
+<span class="h">STEP 3 · Cut into shots</span>
+Run ffmpeg scene detection and list every shot with start, end and length. Read inside one shot at a time, never join lip tracks across a cut.
+
+<span class="h">STEP 4 · Lock the faces</span>
+Run MediaPipe Face Landmarker on every frame (478 points plus blendshapes). Track the faces and name them SUBJECT 1, 2, 3 from left to right in the frame where they first appear. For every subject log frames tracked, face height in px, mouth width in px (points 61 to 291), head yaw, and anything covering the mouth (glass, hand, microphone).
+A face is readable when the mouth is visible, yaw stays within 45 degrees and the mouth is at least 30 px wide. Everything else is "not readable" with the reason.
+
+<span class="h">STEP 5 · Who talks when</span>
+For each subject build the mouth-open curve, the distance between points 13 and 14 divided by the distance between 61 and 291, frame by frame. Run TalkNet-ASD (or Light-ASD) on every shot for an active-speaker score. When voices are audible, run pyannote diarization too. On a machine without a GPU, skip TalkNet and judge turns by the mouth-open curve plus the voice band from step 6, and read only the 20 to 30 seconds I care about.
+A speaking turn is a stretch where the mouth moves and the speaker score is high. Print a turn table with subject, start, end, mouth-open peak, speaker score and readable yes or no.
+
+<span class="h">STEP 6 · Pull the voice out of the noise</span>
+Extract the audio (16 kHz mono for the speech models, keep the original as well). Run DeepFilterNet to push the crowd down, then silero-vad to mark speech. Run whisperX on the cleaned audio for words with timestamps. Report the noise level and which turns have usable audio.
+
+<span class="h">STEP 7 · Read the lips</span>
+For every readable turn, crop the mouth with the auto_avsr preprocessing (mediapipe detector, 96 x 96 crop, 88 x 88 into the model). LRS3 models are trained on 25 fps video, so resample a copy of the turn to 25 fps first.
+English goes to the best VSR checkpoint in the auto_avsr model zoo or to LRS3_V_WER19.1 from Visual_Speech_Recognition_for_Multiple_Languages. Other languages go to the matching model in that repo.
+Where the turn has audio, run the audio-visual model as well. Keep the top candidates from the beam search, not only the best one.
+
+<span class="h">STEP 8 · Fuse lips and audio</span>
+Line up the lip words and the whisperX words on one timeline.
+- They agree → <span class="k">[LA]</span>
+- Audio missing or drowned → <span class="k">[L]</span>
+- Mouth hidden → <span class="k">[A]</span>
+- They disagree → keep the one that fits the mouth shapes and show the other in brackets.
+
+<span class="h">STEP 9 · Look-alike check</span>
+Some sounds look the same on the lips (p b m, f v, t d n l, s z, ch j sh), and k g ng are almost invisible. For every <span class="k">[L]</span> word list the real words with the same mouth shapes (bat, mat, pat). Pick by grammar and by what the conversation is about, tag it <span class="k">[C]</span> and show the others.
+
+<span class="h">STEP 10 · Context pass</span>
+Use what I told you and the public title or description of the video to fix names, numbers and places. Then read the whole transcript once. Every sentence must be something a person would say in that moment. Never add a word with no mouth movement or sound under it.
+
+<span class="h">STEP 11 · Deliver</span>
+1. Transcript, one line per turn, [mm:ss.s] SUBJECT n · NAME, words with their tags.
+2. The turn table and the readability table from steps 4 and 5.
+3. Word sources, how many <span class="k">[LA]</span>, <span class="k">[L]</span>, <span class="k">[A]</span>, <span class="k">[C]</span> and how many seconds were unreadable.
+4. Two lines on what was said, quoting only tagged words.
+5. An .srt file, and on my yes a copy of the video with subtitles and SUBJECT labels burned in with ffmpeg.
+6. What failed and why (shots, faces, stretches).
+
+Start with step 1 and the install list, then wait for my yes.</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="end">
+    <canvas id="endsky" aria-hidden="true"></canvas>
+    <div class="in">
+      <h2>The mic missed it.<br>The lips didn't.</h2>
+      <p>Take a clip everyone argued about, hand it to your agent with this prompt, and read the words nobody could hear.</p>
+      <p class="every">I post stuff like this every day.</p>
+      <div class="actions"><a class="bigfollow follow" href="https://x.com/intent/follow?screen_name=HoodieFade_" target="_blank" rel="noopener"><img src="avatar.jpg" alt="" width="60" height="60"><span>Follow @HoodieFade_</span><svg class="xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg></a><a class="btn glass" href="#prompt">Copy the prompt</a></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="fme" href="https://x.com/HoodieFade_" target="_blank" rel="noopener"><img src="avatar.jpg" alt="" width="44" height="44"><span><b>@HoodieFade_</b><small>Silent Read is free, no sign-up, nothing to buy</small></span></a>
+      <a class="btn white small follow" href="https://x.com/intent/follow?screen_name=HoodieFade_" target="_blank" rel="noopener"><svg class="xl" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor"/></svg>Follow @HoodieFade_</a>
+      <p class="also">Also from Hoodie, <a href="https://hoodiefade.github.io/engine-ear/" target="_blank" rel="noopener">Engine Ear</a>, <a href="https://hoodiefade.github.io/seek-hide/" target="_blank" rel="noopener">Seek &amp; Hide</a> and <a href="https://hoodiefade.github.io/all-uncensored-ai/" target="_blank" rel="noopener">250 uncensored AIs</a>. The tools belong to their authors, follow each repo's licence.</p>
+    </div>
+    <div class="src">
+      <h5>Sources</h5>
+      <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">Introducing GPT-6.3 Astra, OpenAI</a>
+      <a href="https://github.com/mpc001/auto_avsr" target="_blank" rel="noopener">Auto-AVSR, model zoo and LRS3 results</a>
+      <a href="https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages" target="_blank" rel="noopener">Visual Speech Recognition for Multiple Languages</a>
+      <a href="https://github.com/TaoRuijie/TalkNet-ASD" target="_blank" rel="noopener">TalkNet, active speaker detection</a>
+      <a href="https://mmai.io/datasets/lip_reading/" target="_blank" rel="noopener">LRS3, Lip Reading Sentences dataset</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status"><span>Prompt copied</span><a class="follow" href="https://x.com/intent/follow?screen_name=HoodieFade_" target="_blank" rel="noopener"><img src="avatar.jpg" alt="" width="30" height="30">Follow @HoodieFade_</a></div>
+<script src="hero-data.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- star dome (Astra) ---------- */
+function starDome(cv, opt) {
+  const g = cv.getContext("2d"); let W = 0, H = 0, S = [], t0 = performance.now(), dpr = Math.min(2, devicePixelRatio || 1);
+  let seed = opt.seed || 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const gauss = () => { let u = 0; for (let i = 0; i < 4; i++) u += rnd(); return u / 2 - 1; };
+  function build() {
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); S = [];
+    const R = Math.max(W * opt.r, 520), cx = W * opt.cx, cy = H * opt.cy + R;
+    for (let i = 0; i < opt.n; i++) {
+      const layer = i % 3, a = (rnd() - 0.5) * Math.PI * opt.span, depth = Math.abs(gauss()) * opt.thick;
+      const rr = R * (1 - depth), warm = rnd() < 0.07;
+      S.push({ a, rr, cx, cy, layer, s: (rnd() ** 3) * (layer === 2 ? 2.2 : 1.4) + 0.35, al: 0.25 + rnd() * 0.75 * (1 - depth * 1.6), tw: rnd() * 6.28, ts: 0.6 + rnd() * 2.4,
+        col: warm ? [255, 214, 160] : rnd() < 0.5 ? [205, 230, 255] : [255, 255, 255] });
+    }
+    for (let i = 0; i < opt.n * 0.25; i++) S.push({ free: 1, x: rnd() * W, y: rnd() * H * 0.9, s: rnd() * 1.1 + 0.3, al: rnd() * 0.5, tw: rnd() * 6.28, ts: 0.5 + rnd() * 2, col: [210, 232, 255], layer: 0 });
+    S.R = R; S.cx = cx; S.cy = cy;
+  }
+  function frame(now) {
+    const t = (now - t0) / 1000; g.clearRect(0, 0, W, H);
+    for (const p of S) {
+      let x, y;
+      if (p.free) { x = p.x; y = p.y; }
+      else { const a = p.a + t * (0.0035 + p.layer * 0.0022) * (opt.dir || 1); x = p.cx + Math.sin(a) * p.rr; y = p.cy - Math.cos(a) * p.rr; }
+      if (y < -4 || y > H + 4 || x < -4 || x > W + 4) continue;
+      const al = Math.max(0, Math.min(1, p.al * (0.6 + 0.4 * Math.sin(t * p.ts + p.tw))));
+      g.fillStyle = `rgba(${p.col[0]},${p.col[1]},${p.col[2]},${al})`;
+      if (p.s > 1.5) { g.beginPath(); g.arc(x, y, p.s, 0, 7); g.fill(); g.fillStyle = `rgba(${p.col[0]},${p.col[1]},${p.col[2]},${al * 0.18})`; g.beginPath(); g.arc(x, y, p.s * 3.2, 0, 7); g.fill(); }
+      else g.fillRect(x - p.s / 2, y - p.s / 2, p.s, p.s);
+    }
+    if (opt.flare) { // the bright star on top of the dome
+      const fx = S.cx, fy = S.cy - S.R * (1 - 0.012), pulse = 0.85 + 0.15 * Math.sin(t * 1.3);
+      let gr = g.createRadialGradient(fx, fy, 0, fx, fy, 170 * pulse); gr.addColorStop(0, "rgba(220,238,255,.55)"); gr.addColorStop(0.25, "rgba(120,180,255,.18)"); gr.addColorStop(1, "rgba(60,120,255,0)");
+      g.fillStyle = gr; g.fillRect(fx - 200, fy - 200, 400, 400);
+      gr = g.createLinearGradient(fx - 260, 0, fx + 260, 0); gr.addColorStop(0, "rgba(160,205,255,0)"); gr.addColorStop(0.5, `rgba(235,245,255,${0.85 * pulse})`); gr.addColorStop(1, "rgba(160,205,255,0)");
+      g.fillStyle = gr; g.fillRect(fx - 260, fy - 1, 520, 2);
+      gr = g.createLinearGradient(0, fy - 90, 0, fy + 90); gr.addColorStop(0, "rgba(160,205,255,0)"); gr.addColorStop(0.5, `rgba(235,245,255,${0.7 * pulse})`); gr.addColorStop(1, "rgba(160,205,255,0)");
+      g.fillStyle = gr; g.fillRect(fx - 1, fy - 90, 2, 180);
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(fx, fy, 3.2, 0, 7); g.fill();
+    }
+    if (!RM) requestAnimationFrame(frame);
+  }
+  build(); addEventListener("resize", build); requestAnimationFrame(frame);
+}
+starDome($("#sky"), { n: 2600, r: 0.62, cx: 0.5, cy: 0.18, span: 1.15, thick: 0.22, flare: 1, seed: 11 });
+starDome($("#endsky"), { n: 900, r: 0.75, cx: 0.5, cy: 0.62, span: 1.2, thick: 0.18, flare: 1, seed: 5, dir: -1 });
+(() => { // faint star dust behind the whole page
+  const cv = $("#dust"), g = cv.getContext("2d"); let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  function draw() { cv.width = innerWidth; cv.height = innerHeight; for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(200,228,255,${rnd() * 0.35})`; const s = rnd() * 1.3 + 0.3; g.fillRect(rnd() * cv.width, rnd() * cv.height, s, s); } }
+  draw(); addEventListener("resize", () => { seed = 3; draw(); });
+})();
+
+/* ---------- mouth icons ---------- */
+// p: o open, w width, r round, closed, fv (lip under teeth), teeth, low (lower teeth), tongue, th (tongue tip out)
+let MID = 0;
+function mouth(p, col = "#8fcaff") {
+  const W = 86, H = 56, cx = W / 2, cy = H / 2, id = "mc" + MID++;
+  const hw = W * 0.41 * (0.64 + 0.36 * p.w) * (1 - 0.38 * p.r);
+  const gh = p.o * H * 0.24 + (p.r > 0.5 && p.o > 0 ? 2 : 0), top = cy - gh, bot = cy + gh;
+  const ut = 5 + p.r * 2.5 + (p.closed ? 1 : 0), lt = (p.fv ? 3.5 : 6.5) + p.r * 2.5 + (p.closed ? 1 : 0), iw = hw * (0.84 - 0.14 * p.r);
+  const outer = `M${cx - hw},${cy} C${cx - hw * 0.78},${top - ut * 0.7} ${cx - hw * 0.45},${top - ut - 1.5} ${cx - hw * 0.18},${top - ut} Q${cx},${top - ut + 2.6} ${cx + hw * 0.18},${top - ut} C${cx + hw * 0.45},${top - ut - 1.5} ${cx + hw * 0.78},${top - ut * 0.7} ${cx + hw},${cy} C${cx + hw * 0.7},${bot + lt * 1.3} ${cx - hw * 0.7},${bot + lt * 1.3} ${cx - hw},${cy} Z`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${outer}" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  if (p.closed) s += `<path d="M${cx - hw * 0.94},${cy} Q${cx},${cy + 1.6} ${cx + hw * 0.94},${cy}" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  else if (p.fv) s += `<rect x="${cx - hw * 0.5}" y="${cy - 4.5}" width="${hw}" height="5" rx="1.6" fill="#f4f8ff"/><path d="M${cx - hw * 0.94},${cy + 0.5} Q${cx},${cy + 2} ${cx + hw * 0.94},${cy + 0.5}" stroke="#fff" stroke-width="1.4" fill="none"/>`;
+  else {
+    const c = gh * 1.34, inner = `M${cx - iw},${cy} C${cx - iw * 0.55},${cy - c} ${cx + iw * 0.55},${cy - c} ${cx + iw},${cy} C${cx + iw * 0.55},${cy + c} ${cx - iw * 0.55},${cy + c} ${cx - iw},${cy} Z`;
+    s += `<clipPath id="${id}"><path d="${inner}"/></clipPath><path d="${inner}" fill="#02060e"/><g clip-path="url(#${id})">`;
+    if (p.tongue) s += `<ellipse cx="${cx}" cy="${bot - gh * 0.12}" rx="${iw * 0.55}" ry="${Math.max(2.4, gh * 0.55)}" fill="#ff9ec0" fill-opacity=".85"/>`;
+    if (p.teeth) s += `<rect x="${cx - iw}" y="${top - 2}" width="${iw * 2}" height="${2 + Math.min(gh * 0.6, 5.5)}" fill="#f4f8ff"/>`;
+    if (p.low) s += `<rect x="${cx - iw}" y="${bot - Math.min(gh * 0.5, 4.5)}" width="${iw * 2}" height="${2 + Math.min(gh * 0.5, 4.5)}" fill="#dbe9ff"/>`;
+    if (p.th) s += `<ellipse cx="${cx}" cy="${cy + 0.6}" rx="${iw * 0.42}" ry="${Math.max(2.4, gh * 0.62)}" fill="#ff9ec0"/>`;
+    s += `</g><path d="${inner}" fill="none" stroke="#fff" stroke-width="1.3"/>`;
+  }
+  return s + "</svg>";
+}
+const V = {
+  PBM: { h: "P B M", c: "var(--rose)", p: { o: 0, w: .45, r: 0, closed: 1 }, f: ["seen", "same"], v: 3, sh: "Lips pressed shut, then they pop open", same: "<b>pat</b> · <b>bat</b> · <b>mat</b>", dec: "M holds the lips shut longer and hums. P and B split only by sound or context." },
+  FV: { h: "F V", c: "var(--amber)", p: { o: 0, w: .55, r: 0, fv: 1 }, f: ["seen", "same"], v: 3, sh: "Lower lip tucked under the top teeth", same: "<b>fan</b> · <b>van</b>", dec: "V buzzes, F only hisses. The audio band or the sentence decides." },
+  TH: { h: "TH", c: "var(--teal)", p: { o: .3, w: .6, r: 0, teeth: 1, low: 1, th: 1 }, f: ["seen"], v: 3, sh: "Tongue tip shows between the teeth", same: "<b>thin</b> · <b>then</b>", dec: "The only sound with the tongue outside, a clean anchor for the read." },
+  WOO: { h: "W OO", c: "var(--ice)", p: { o: .2, w: 0, r: 1 }, f: ["seen"], v: 3, sh: "Lips round and push forward", same: "<b>we</b> · <b>woo</b>", dec: "Strong rounding, the easiest shape to spot from the side." },
+  R: { h: "R", c: "var(--ice)", p: { o: .24, w: .3, r: .6, teeth: 1 }, f: ["same"], v: 2, sh: "Slight rounding, corners pulled in", same: "<b>red</b> · <b>wed</b>", dec: "Looks like a soft W. Tongue position is invisible, context picks." },
+  CH: { h: "CH J SH", c: "var(--violet)", p: { o: .3, w: .3, r: .55, teeth: 1, low: 1 }, f: ["seen", "same"], v: 2, sh: "Lips flare out, teeth close together", same: "<b>chop</b> · <b>shop</b> · <b>job</b>", dec: "One picture for three sounds. Voicing in the audio splits J from CH." },
+  SZ: { h: "S Z", c: "var(--violet)", p: { o: .2, w: .85, r: 0, teeth: 1, low: 1 }, f: ["same"], v: 2, sh: "Teeth almost closed, lips a little apart", same: "<b>sip</b> · <b>zip</b>", dec: "Z buzzes, S hisses. Lips show the same narrow slit." },
+  TDN: { h: "T D N L", c: "var(--label)", p: { o: .36, w: .6, r: 0, teeth: 1, tongue: 1 }, f: ["same", "hid"], v: 1, sh: "Tongue taps behind the teeth, mouth half open", same: "<b>tin</b> · <b>din</b> · <b>nin</b> · <b>lin</b>", dec: "Four sounds, one view. Grammar does most of the work here." },
+  KG: { h: "K G NG", c: "var(--label)", p: { o: .44, w: .55, r: 0, tongue: 1 }, f: ["hid"], v: 1, sh: "Back of the tongue, nothing on the lips", same: "<b>cot</b> · <b>got</b>", dec: "The jaw moves, the lips stay passive. Only audio or context fills it." },
+  EE: { h: "EE I", c: "var(--s1)", p: { o: .3, w: 1, r: 0, teeth: 1, low: 1 }, f: ["seen"], v: 3, sh: "Lips spread wide, corners pulled back", same: "<b>beet</b> · <b>bit</b>", dec: "Wide corners are easy to see. Long and short versions differ in timing." },
+  AH: { h: "AH", c: "var(--s2)", p: { o: 1, w: .7, r: 0, teeth: 1, tongue: 1 }, f: ["seen"], v: 3, sh: "Jaw drops, mouth wide open", same: "<b>hot</b> · <b>hut</b>", dec: "The biggest opening of all. Mouth-open peaks in the data are usually these." },
+  OH: { h: "OH AW", c: "var(--s3)", p: { o: .7, w: .15, r: .85, tongue: 1 }, f: ["seen"], v: 3, sh: "Open and round at the same time", same: "<b>go</b> · <b>saw</b>", dec: "Open plus round, hard to mix up with anything else." },
+};
+const BREATH = { o: .42, w: .55, r: 0 };
+const vmap = $("#vmap");
+vmap.innerHTML = Object.values(V).map((v) => `<article class="vm" style="--c:${v.c}" data-f="${v.f.join(" ")}">
+  <div class="tp"><span class="mo">${mouth(v.p)}</span><div><h4>${v.h}</h4><div class="sh">${v.sh}</div></div><span class="meter" title="How clear on camera">${[1, 2, 3].map((k) => `<i class="${k <= v.v ? "on" : ""}"></i>`).join("")}</span></div>
+  <dl><dt>Same lips</dt><dd>${v.same}</dd><dt>Agent decides</dt><dd>${v.dec}</dd></dl></article>`).join("");
+document.querySelectorAll(".when button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".when button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f; vmap.querySelectorAll(".vm").forEach((c) => (c.hidden = f !== "all" && !c.dataset.f.split(" ").includes(f)));
+}));
+
+/* ---------- type a line ---------- */
+const EXC = {
+  you: "EE:y WOO:ou", to: "TDN:t WOO:o", too: "TDN:t WOO:oo", two: "TDN:t WOO:wo", do: "TDN:d WOO:o", who: "H:wh WOO:o", the: "TH:th AH:e", a: "AH:a",
+  of: "AH:o FV:f", one: "WOO:o AH:n TDN:e", was: "WOO:w AH:a SZ:s", what: "WOO:wh AH:a TDN:t", are: "AH:a R:re", our: "AH:ou R:r", your: "EE:y OH:ou R:r",
+  said: "SZ:s EE:ai TDN:d", says: "SZ:s EE:ay SZ:s", know: "TDN:kn OH:ow", knew: "TDN:kn WOO:ew", floor: "FV:f TDN:l OH:oo R:r", door: "TDN:d OH:oo R:r",
+  have: "H:h AH:a FV:ve", give: "KG:g EE:i FV:ve", live: "TDN:l EE:i FV:ve", love: "TDN:l AH:o FV:ve", some: "SZ:s AH:o PBM:me", come: "KG:c AH:o PBM:me", done: "TDN:d AH:o TDN:ne",
+  i: "AH:i", is: "EE:i SZ:s", his: "H:h EE:i SZ:s", he: "H:h EE:e", we: "WOO:w EE:e", me: "PBM:m EE:e", she: "CH:sh EE:e", be: "PBM:b EE:e", there: "TH:th EE:e R:re", where: "WOO:wh EE:e R:re",
+};
+function wordVis(w) {
+  if (EXC[w]) return EXC[w].split(" ").map((x) => { const [k, l] = x.split(":"); return { k, l }; });
+  if (w.length > 3 && /[^aeiouytd]ed$/.test(w)) w = w.slice(0, -2) + "d";             // watched -> watchd
+  if (w.length > 2 && /[^aeiou]e$/.test(w) && /[aeiouy]/.test(w.slice(0, -2))) w = w.slice(0, -1); // silent final e
+  const out = [], push = (k, l) => out.push({ k, l });
+  const M = { p: "PBM", b: "PBM", m: "PBM", f: "FV", v: "FV", w: "WOO", r: "R", j: "CH", s: "SZ", z: "SZ", t: "TDN", d: "TDN", n: "TDN", l: "TDN", k: "KG", g: "KG", q: "KG", h: "H", y: "EE", a: "AH", o: "OH", u: "AH", e: "EE", i: "EE" };
+  for (let i = 0; i < w.length;) {
+    const c = w[i], d = w.slice(i, i + 2), t3 = w.slice(i, i + 3);
+    if (t3 === "tch" || t3 === "dge") { push("CH", t3); i += 3; continue; }
+    if (d === "th") { push("TH", d); i += 2; continue; }
+    if (d === "sh" || d === "ch") { push("CH", d); i += 2; continue; }
+    if (d === "ph") { push("FV", d); i += 2; continue; }
+    if (d === "wh") { push("WOO", d); i += 2; continue; }
+    if (d === "ng" || d === "ck") { push("KG", d); i += 2; continue; }
+    if (d === "qu") { push("KG", "q"); push("WOO", "u"); i += 2; continue; }
+    if (d === "oo") { push("WOO", d); i += 2; continue; }
+    if (d === "ou" || d === "ow" || d === "oa" || d === "aw" || d === "au") { push("OH", d); i += 2; continue; }
+    if (d === "ee" || d === "ea" || d === "ie" || d === "ai" || d === "ay" || d === "ey") { push("EE", d); i += 2; continue; }
+    if (c === w[i + 1] && "bdfglmnprstz".includes(c)) { push(M[c], d); i += 2; continue; }
+    if (c === "x") { push("KG", "x"); push("SZ", ""); i++; continue; }
+    if (c === "c") { push("eiy".includes(w[i + 1] || "") ? "SZ" : "KG", c); i++; continue; }
+    if (c === "y" && i > 0) { push("EE", c); i++; continue; }
+    push(M[c] || "TDN", c); i++;
+  }
+  return out;
+}
+function toVis(text) {
+  const words = text.toLowerCase().replace(/'/g, "").replace(/[^a-z ]/g, " ").split(/\s+/).filter(Boolean), out = [];
+  words.forEach((w, j) => { if (j) out.push({ k: "_", l: " " }); out.push(...wordVis(w)); });
+  return out;
+}
+function renderStrip() {
+  const seq = toVis($("#tin").value), cells = [];
+  let sounds = 0, seen = 0, hidden = 0, prev = null;
+  for (const q of seq) {
+    if (q.k === "_") { cells.push({ gap: 1 }); prev = null; continue; }
+    sounds++;
+    const hid = q.k === "H" || V[q.k].f.includes("hid");
+    if (hid) hidden++;
+    if (prev === q.k) { cells.at(-1).l += q.l; continue; }
+    if (!hid) seen++;
+    prev = q.k; cells.push({ k: q.k, l: q.l, hid });
+  }
+  $("#strip").innerHTML = cells.map((c) => c.gap ? `<span class="sv gap"></span>` : c.k === "H"
+    ? `<span class="sv hid" style="--c:var(--label)">${mouth(BREATH)}<b>${c.l}</b><small>breath</small></span>`
+    : `<span class="sv${c.hid ? " hid" : ""}" style="--c:${V[c.k].c}">${mouth(V[c.k].p)}<b>${c.l}</b><small>${V[c.k].h}</small></span>`).join("");
+  const groups = new Set(seq.filter((q) => V[q.k] && V[q.k].f.includes("same")).map((q) => q.k)).size;
+  $("#tstats").innerHTML = `<span><b>${sounds}</b>sounds</span><span><b>${seen}</b>mouth shapes the camera sees</span><span><b>${hidden}</b>sounds hidden inside the mouth</span><span><b>${groups}</b>look-alike groups to resolve</span>`;
+}
+$("#tin").addEventListener("input", renderStrip); renderStrip();
+
+/* ---------- 17 tools ---------- */
+const ICON = {
+  dl: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  face: '<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="16" height="17" rx="7" stroke="#000" stroke-width="2"/><path d="M9 15.5c1.8 1.4 4.2 1.4 6 0" stroke="#000" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="10" r="1.2" fill="#000"/><circle cx="15" cy="10" r="1.2" fill="#000"/></svg>',
+  talk: '<svg viewBox="0 0 24 24" fill="none"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8H4l2.2-2.6A7.9 7.9 0 0 1 4 12Z" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M9 10.5v3M12 9v6M15 10.5v3" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>',
+  lips: '<svg viewBox="0 0 24 24" fill="none"><path d="M3 12c3-4 6-5 9-5s6 1 9 5c-3 3.6-6 5-9 5s-6-1.4-9-5Z" stroke="#000" stroke-width="2" stroke-linejoin="round"/><path d="M4.5 12h15" stroke="#000" stroke-width="1.6"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" fill="none"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg>',
+};
+const GO = '<svg viewBox="0 0 14 14" fill="none"><path d="M4 10L10 4M5 4h5v5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const GROUPS = [
+  { t: "Get the video", d: "The original pixels and audio, cut where the camera cuts", c: "var(--ice)", i: "dl", tools: [
+    ["yt-dlp", "yt-dlp/yt-dlp", "yt-dlp", "Pulls the original video and audio from YouTube, X and over a thousand other sites. No screen recording, no lost frames.", ["Unlicense", "Python"]],
+    ["FFmpeg", "FFmpeg/FFmpeg", "FFmpeg", "Finds the shot cuts, makes the 25 fps copy for the lip model, extracts audio and burns the final subtitles in.", ["C", "every format"]],
+  ]},
+  { t: "Lock the face", d: "Who is in frame and where the mouth is, frame by frame", c: "var(--violet)", i: "face", tools: [
+    ["MediaPipe", "google-ai-edge/mediapipe", "google-ai-edge", "Face Landmarker returns 478 face points and mouth blendshapes like jawOpen and mouthPress on every frame, fast on a CPU.", ["Apache-2.0", "478 points"]],
+    ["face-alignment", "1adrianb/face-alignment", "1adrianb", "2D and 3D face landmarks in PyTorch. A second opinion when the head turns and MediaPipe starts to slip.", ["BSD-3-Clause", "2D + 3D"]],
+    ["InsightFace", "deepinsight/insightface", "deepinsight", "Face detection and recognition that keeps SUBJECT 1 the same person across cuts and camera angles.", ["Python", "face ID"]],
+  ]},
+  { t: "Find who talks", d: "A laugh, a sip and a smile are not speech", c: "var(--amber)", i: "talk", tools: [
+    ["TalkNet-ASD", "TaoRuijie/TalkNet-ASD", "TaoRuijie", "Answers one question per face per frame, is this person speaking. mAP 90.8 on the AVA test set.", ["MIT", "ACM MM 2021"]],
+    ["Light-ASD", "Junhua-Liao/Light-ASD", "Junhua-Liao", "A lightweight active speaker model from CVPR 2023 with 94.06% mAP on its validation set and the weights in the repo.", ["MIT", "CVPR 2023"]],
+    ["pyannote-audio", "pyannote/pyannote-audio", "pyannote", "Splits the soundtrack by voice, who spoke when, for every stretch where voices survive the noise.", ["MIT", "diarization"]],
+  ]},
+  { t: "Read the lips", d: "Mouth patch in, sentence candidates out", c: "var(--rose)", i: "lips", tools: [
+    ["Auto-AVSR", "mpc001/auto_avsr", "mpc001", "Lip-reading sentences. 20.3% word error from lips alone and 1.0% from audio on LRS3, with a ready mouth-crop pipeline.", ["Apache-2.0", "LRS3"]],
+    ["VSR 6 languages", "mpc001/Visual_Speech_Recognition_for_Multiple_Languages", "mpc001", "Lip reading in English, Mandarin, Spanish, French, Portuguese and Italian. Home of the LRS3_V_WER19.1 model.", ["6 languages", "model zoo"]],
+    ["AV-HuBERT", "facebookresearch/av_hubert", "facebookresearch", "Meta's audio-visual speech model that learns from lips and sound together. State of the art for lip reading on LRS3 when it came out.", ["archived", "research licence"]],
+    ["Chaplin", "amanvirparhar/chaplin", "amanvirparhar", "Reads your lips live from a webcam and types what you silently mouth, fully local, with an LLM fixing the raw read.", ["MIT", "real time"]],
+  ]},
+  { t: "Pull the voice out", d: "Every scrap of sound that survives makes the lips more certain", c: "var(--teal)", i: "wave", tools: [
+    ["DeepFilterNet", "Rikorose/DeepFilterNet", "Rikorose", "Pushes crowd noise down in full-band 48 kHz audio before any speech model listens to it.", ["Rust + Python", "48 kHz"]],
+    ["Demucs", "facebookresearch/demucs", "facebookresearch", "Meta's source separation. Splits the vocals from music and background when a band or a TV plays under the talk.", ["MIT", "archived"]],
+    ["Silero VAD", "snakers4/silero-vad", "snakers4", "Marks the exact stretches where somebody speaks, so the agent never reads lips over silence.", ["MIT", "voice activity"]],
+    ["Whisper", "openai/whisper", "openai", "OpenAI's speech recognition. Reads whatever the soundtrack still carries, even when it is mostly noise.", ["MIT", "multilingual"]],
+    ["WhisperX", "m-bain/whisperX", "m-bain", "Whisper with a timestamp on every word, 70 times faster than real time with large-v2, plus speaker labels.", ["BSD-2-Clause", "word timing"]],
+  ]},
+];
+$("#groups").innerHTML = GROUPS.map((G) => `<div style="--c:${G.c}"><div class="gh"><span class="gi">${ICON[G.i]}</span><div><h3>${G.t}</h3><p>${G.d}</p></div></div>
+  <div class="cards">${G.tools.map(([n, repo, own, d, ch]) => `<a class="card" href="https://github.com/${repo}" target="_blank" rel="noopener"><span class="go">${GO}</span>
+  <div class="hd"><span class="logo"><img src="https://github.com/${own}.png?size=96" alt="" loading="lazy"></span><div><h4>${n}</h4><span class="own">${repo}</span></div></div>
+  <p>${d}</p><div class="chips">${ch.map((x) => `<span>${x}</span>`).join("")}</div></a>`).join("")}</div></div>`).join("");
+
+/* ---------- hero agent window: real lip points ---------- */
+(() => {
+  const H = window.HERO, cv = $("#lips"), g = cv.getContext("2d"), CW = cv.width, CH = cv.height;
+  const steps = [...document.querySelectorAll("#steps .step")], OK = '<svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3L9.5 3.8" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  steps.forEach((s, i) => { setTimeout(() => { s.classList.add("on"); s.querySelector(".st").className = "st spin"; }, 250 + i * 420); setTimeout(() => { const st = s.querySelector(".st"); st.className = "st ok"; st.innerHTML = OK; }, 700 + i * 420); });
+  const ws = $("#ws"), W = H.words, fps = H.fps, N = H.frames.length;
+  const VIS = { a: "/æ/", e: "/ɛ/", i: "/ɪ/", o: "/ɒ/", u: "/ʌ/", p: "/p/", b: "/b/", m: "/m/", f: "/f/", v: "/v/", t: "/t/", d: "/d/", n: "/n/", l: "/l/", s: "/s/", z: "/z/", h: "/h/", w: "/w/", r: "/r/", y: "/j/", k: "/k/", g: "/g/", c: "/k/", j: "/dʒ/", x: "/ks/" };
+  const hist = []; let i0 = performance.now();
+  const ap = (f) => { const P = (k) => [f[k * 2], f[k * 2 + 1]]; const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); return d(P(35), P(25)) / Math.max(1, d(P(0), P(10))); };
+  function draw(now) {
+    const t = Math.max(0, now - i0) / 1000, fi = Math.floor(t * fps) % N, f = H.frames[fi], src = H.src[fi];
+    if (fi === 0) hist.length = 0;
+    g.clearRect(0, 0, CW, CH);
+    g.strokeStyle = "rgba(143,202,255,.10)"; g.lineWidth = 1; g.beginPath();
+    for (let x = 0; x <= CW; x += 40) { g.moveTo(x, 0); g.lineTo(x, CH); } for (let y = 0; y <= CH; y += 40) { g.moveTo(0, y); g.lineTo(CW, y); } g.stroke();
+    const sc = 0.9, ox = CW * 0.5, oy = CH * 0.47, X = (k) => ox + f[k * 2] * sc, Y = (k) => oy + f[k * 2 + 1] * sc;
+    g.strokeStyle = "rgba(143,202,255,.35)"; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(40, oy); g.lineTo(CW - 40, oy); g.stroke(); g.setLineDash([]);
+    const poly = (a, b) => { g.beginPath(); for (let k = a; k < b; k++) (k === a ? g.moveTo : g.lineTo).call(g, X(k), Y(k)); g.closePath(); };
+    poly(0, 20); g.fillStyle = "rgba(143,202,255,.10)"; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 3; g.shadowColor = "#8fcaff"; g.shadowBlur = 16; g.stroke(); g.shadowBlur = 0;
+    poly(20, 40); g.fillStyle = "rgba(0,4,12,.85)"; g.fill(); g.strokeStyle = "#8fcaff"; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = "rgba(143,202,255,.35)"; g.lineWidth = 1; g.beginPath(); for (let k = 0; k < 20; k++) { g.moveTo(X(k), Y(k)); g.lineTo(X(20 + k), Y(20 + k)); } g.stroke();
+    for (let k = 0; k < 40; k++) { g.beginPath(); g.arc(X(k), Y(k), k < 20 ? 5 : 3.6, 0, 7); g.fillStyle = k < 20 ? "#fff" : "#8fcaff"; g.fill(); }
+    g.font = "600 20px Geist Mono, monospace"; g.fillStyle = "#d3e6ff";
+    [[0, "61"], [10, "291"], [35, "13"], [25, "14"]].forEach(([k, s]) => g.fillText(s, X(k) + (k === 0 ? -42 : k === 10 ? 12 : 10), Y(k) + (k === 35 ? -10 : k === 25 ? 24 : 6)));
+    const a = ap(f); hist.push(a); if (hist.length > 140) hist.shift();
+    g.beginPath(); hist.forEach((v, k) => { const x = CW - 30 - (hist.length - 1 - k) * 4.6, y = CH - 24 - Math.min(1, Math.sqrt(v / 0.45)) * 70; k ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.strokeStyle = "#8fcaff"; g.lineWidth = 2.4; g.stroke();
+    $("#r-gap").textContent = a.toFixed(2);
+    $("#r-w").textContent = H.wpx[fi] + " px";
+    const sec = (src - 1) / fps; $("#r-t").textContent = `00:${sec.toFixed(1).padStart(4, "0")}`;
+    const cur = W.find((w) => src >= w[1] && src < w[2]);
+    if (cur) { const k = Math.min(cur[0].length - 1, Math.floor((src - cur[1]) / (cur[2] - cur[1]) * cur[0].replace(/[^a-z]/gi, "").length)); const ch = cur[0].replace(/[^a-z]/gi, "").toLowerCase()[k] || "a"; $("#r-vis").textContent = VIS[ch] || "/–/"; }
+    else $("#r-vis").textContent = a < 0.05 ? "rest" : "/–/";
+    const lineStart = (() => { const ls = [128, 304, 472]; return ls.filter((x) => x <= src).pop() ?? 128; })();
+    const shown = W.filter((w) => w[1] >= lineStart && w[1] <= src && (lineStart === 472 || w[1] < (lineStart === 128 ? 304 : 472)));
+    ws.innerHTML = shown.map((w) => `<i class="${w[3] ? "" : "l"}${src < w[2] ? " now" : ""}">${w[0].toUpperCase()}</i>`).join(" ") + " <u></u>";
+    if (!RM) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- prompt copy ---------- */
+$("#copy").addEventListener("click", async () => {
+  const txt = $("#ptext").innerText; const b = $("#copy");
+  try { await navigator.clipboard.writeText(txt); } catch { const r = document.createRange(); r.selectNodeContents($("#ptext")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand("copy"); s.removeAllRanges(); }
+  b.classList.add("copied"); b.querySelector("span").textContent = "Copied"; const t = $("#toast"); t.classList.add("on"); clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove("on"), 7000); setTimeout(() => { b.classList.remove("copied"); b.querySelector("span").textContent = "Copy prompt"; }, 1800);
+});
+</script>
+</body>
+</html>
